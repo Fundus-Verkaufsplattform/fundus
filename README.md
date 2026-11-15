@@ -2,38 +2,39 @@
 
 Moodle Plugin für die Fundus Plattform.
 
-## Lokales Setup
+Dieses Repository enthält den Code für das Moodle-Plugin `local_fundus`.
+In Moodle liegt das Plugin unter `public/local/fundus`.
 
-Starte eine Moodle 5.3 Entwicklungsumgebung. Kopiere dieses Plugin nach
-public/local/fundus und führe im Moodle Container
-php admin/cli/upgrade.php aus.
+## Mit VS Code bearbeiten
 
-## Lokal installieren (Ubuntu WSL)
-
-Führe alle lokalen Installationsbefehle in Ubuntu (WSL), nicht in PowerShell, aus.
-Docker Desktop muss laufen und die WSL-Integration für Ubuntu aktiviert sein.
-Moodle 5.3 und Moodle-Docker müssen in WSL eingerichtet und gestartet sein.
-
-Repository klonen:
+Installiere VS Code unter Windows und die Erweiterung **WSL**.
+Öffne Ubuntu (WSL) und starte VS Code im Plugin-Ordner:
 
 ```bash
-mkdir -p ~/projects
-cd ~/projects
-git clone https://github.com/Fundus-Verkaufsplattform/fundus.git
+cd ~/projects/fundus
+code .
 ```
 
-Plugin nach Moodle kopieren:
+Bearbeite und speichere die Dateien direkt in VS Code. Das Projekt bleibt dabei
+in WSL; eine zweite Kopie unter Windows ist nicht nötig.
+
+Die Einrichtung und das lokale Testen mit Moodle findest du in der
+[`fundus-deploy`-README](https://github.com/Fundus-Verkaufsplattform/fundus-deploy#lokal-installieren-ubuntu-wsl).
+
+## Änderungen teilen
+
+Erstelle für Änderungen einen eigenen Branch:
 
 ```bash
-export MOODLE_DOCKER_WWWROOT="$HOME/projects/moodle"
-export MOODLE_DOCKER_DB=pgsql
-mkdir -p "$MOODLE_DOCKER_WWWROOT/public/local/fundus"
-cp -r ~/projects/fundus/* "$MOODLE_DOCKER_WWWROOT/public/local/fundus/"
+git switch -c feature/meine-aenderung
 ```
 
-Moodle-Plugin-Upgrade ausführen:
+Nach der Bearbeitung kannst du deine Änderungen pushen:
 
 ```bash
-cd ~/projects/moodle-docker
-bin/moodle-docker-compose exec webserver php admin/cli/upgrade.php
+git add .
+git commit -m "Beschreibung der Änderung"
+git push -u origin feature/meine-aenderung
 ```
+
+Öffne anschließend auf GitHub einen Pull Request nach `main`.
