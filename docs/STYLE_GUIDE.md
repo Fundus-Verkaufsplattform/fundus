@@ -90,3 +90,19 @@ versioned editions.
   expansions and fail clearly on errors.
 - Use two-space YAML indentation. Preserve valid Compose/workflow structure and
   keep secrets out of tracked files.
+
+## Commit messages
+
+- Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):
+  `type(scope): imperative summary`. The scope is optional.
+- Use lowercase types such as `feat`, `fix`, `docs`, `test`, `refactor`,
+  `build`, `ci`, or `chore`. Use `feat` for features and `fix` for bug fixes.
+- Keep the subject concise, ideally 50 characters or fewer, in the imperative
+  mood, with no final period. Keep each commit to one logical change.
+- Add a body only when useful to explain why. Wrap body text near 72 characters.
+  Mark breaking changes with `!` or a `BREAKING CHANGE:` footer.
+- Use this for consistent history only. Do not imply automated releases unless
+  the repository has release tooling configured.
+
+See Git's [contribution guidance](https://git-scm.com/docs/MyFirstContribution)
+for subject and body writing practices.
