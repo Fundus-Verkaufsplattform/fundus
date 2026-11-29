@@ -95,8 +95,11 @@ versioned editions.
 
 - Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):
   `type(scope): imperative summary`. The scope is optional.
-- Use lowercase types such as `feat`, `fix`, `docs`, `test`, `refactor`,
-  `build`, `ci`, or `chore`. Use `feat` for features and `fix` for bug fixes.
+- Use lowercase types: `feat`, `fix`, `docs`, `test`, `refactor`, `build`, or
+  `ci`. Do not use `chore`; select the closest applicable type.
+- Use `feat` for new behavior, `fix` for bug fixes, `docs` for documentation,
+  `test` for tests, `refactor` for behavior-preserving restructuring, `build`
+  for packaging, container, or build setup, and `ci` for CI automation.
 - Keep the subject concise, ideally 50 characters or fewer, in the imperative
   mood, with no final period. Keep each commit to one logical change.
 - Add a body only when useful to explain why. Wrap body text near 72 characters.
