@@ -67,3 +67,76 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 **Checks and results:**
 
 - Lorem ipsum dolor sit amet.
+
+### 001
+
+**Timestamp (Europe/Vienna):** `2026-12-06T18:36:47+01:00`
+
+**Summary:** Resolved conflict markers in the English language file and added the missing message translations.
+
+**Prompt (verbatim, with sensitive data redacted if needed):**
+
+```text
+Fehler: syntax error, unexpected token "&lt;&lt;", expecting end of file
+
+[Weitere Informationen über diesen Fehler](https://docs.moodle.org/503/de/error/moodle/generalexceptionmessage)
+
+    
+        Weiter
+
+            
+        
+
+    
+    
+    
+        
+            
+                **
+            
+        
+
+        
+                
+                        [**MoodleDocs für diese Seite](https://docs.moodle.org/503/de/admin/index)
+
+    
+                        [**Dienste und Support](https://moodle.com/help/?utm_source=CTA-banner&utm_medium=platform&utm_campaign=name~Moodle4+cat~lms+mp~no)
+
+    
+                        [**Website-Support](http://localhost:8080/user/contactsitesupport.php)
+
+                
+
+            
+                
+                    
+                
+
+                
+                
+
+                [Unsere Datenlöschfristen](http://localhost:8080/admin/tool/dataprivacy/summary.php)
+
+                
+
+            
+
+            
+                Powered by [Moodle](https://moodle.com)
+
+                    
+                        Version 5.3 (Build: 20261005)
+```
+
+**Files changed:**
+
+- `lang/en/local_fundus.php`
+- `lang/de/local_fundus.php`
+- `docs/AGENT_CHANGELOG.md`
+
+**Checks and results:**
+
+- `php -l` passed for both changed language files inside the Moodle container.
+- Cache purge succeeded with `docker compose -f compose.yml -f compose.dev.yml exec -T moodle php /var/www/html/admin/cli/purge_caches.php`.
+- The initial cache-purge attempt under `/var/www/html/public/admin/cli` failed because that path does not exist in this image.
