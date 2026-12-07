@@ -26,6 +26,8 @@ $templatecontext = [
     'navigationlabel' => get_string('navigationlabel', 'local_fundus'),
 ];
 
+
+$PAGE->requires->css(new moodle_url('/local/fundus/styles/style_landingpage.css'));
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_fundus/landing_page', $templatecontext);
 echo $OUTPUT->footer();
