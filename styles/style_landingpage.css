@@ -1,0 +1,110 @@
+
+/* General */
+
+.fundus-header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+/* Top Header */
+
+.fundus-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+/* Logo */
+
+.fundus-logo img {
+    width: 130px;
+    height: auto;
+}
+
+/* Search Bar */
+
+.fundus-search {
+    flex: 1;
+    max-width: 650px;
+}
+
+.fundus-search input {
+    width: 100%;
+    padding: 13px 18px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f5f5f5;
+    font-size: 15px;
+}
+
+/* Login and Account */
+
+.fundus-account {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.fundus-account a {
+    text-decoration: none;
+    color: #333;
+}
+
+.fundus-account a:first-child {
+    background-color: #16856b;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 7px;
+}
+
+/* Navigation */
+
+.fundus-navigation {
+    margin-top: 25px;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.fundus-navigation ul {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    list-style: none;
+    padding: 16px 0;
+    margin: 0;
+}
+
+.fundus-navigation a {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+}
+
+.fundus-navigation a:hover {
+    color: #16856b;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .fundus-header-top {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .fundus-search {
+        order: 3;
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    .fundus-navigation ul {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+}
