@@ -1,19 +1,20 @@
-/*This stylesheet is the primary stylesheet used for the landing page of Fundus*/
-
+/**
+ * Main landing page styles for Fundus.
+ */
 
 :root {
     --fundus-orange: #fe6100;
     --fundus-orange-hover: #e95700;
     --fundus-orange-light: #fff0e6;
     --fundus-text: #252525;
-    --fundus-text-light: #666666;
-    --fundus-background: #ffffff;
+    --fundus-text-light: #666;
+    --fundus-background: #fff;
     --fundus-surface: #f7f7f7;
     --fundus-border: #e8e8e8;
     --fundus-radius: 10px;
 }
 
-/* General */
+/* General. */
 .fundus-header,
 .fundus-main {
     width: 100%;
@@ -25,13 +26,13 @@
     color: var(--fundus-text);
 }
 
-/* Header */
+/* Header. */
 .fundus-header {
     padding-top: 25px;
     padding-bottom: 0;
 }
 
-/* Top Header */
+/* Top header. */
 .fundus-header-top {
     width: 100%;
     display: flex;
@@ -40,20 +41,20 @@
     gap: 45px;
 }
 
-/* Logo */
-.fundus-logo img {
+/* Logo. */
+.fundus-logo-image {
     display: block;
     width: 150px;
     height: auto;
 }
 
-/* Search Bar */
+/* Search bar. */
 .fundus-search {
     flex: 1;
     max-width: none;
 }
 
-.fundus-search input {
+.fundus-search-input {
     width: 100%;
     padding: 16px 20px;
     border: 1px solid var(--fundus-border);
@@ -63,13 +64,13 @@
     box-sizing: border-box;
 }
 
-.fundus-search input:focus {
+.fundus-search-input:focus {
     outline: none;
     border-color: var(--fundus-orange);
     background-color: var(--fundus-background);
 }
 
-/* Account */
+/* Account. */
 .fundus-account {
     display: flex;
     align-items: center;
@@ -77,24 +78,24 @@
     white-space: nowrap;
 }
 
-.fundus-account a {
+.fundus-account-link {
     text-decoration: none;
     color: var(--fundus-text);
     font-size: 17px;
 }
 
-.fundus-account a:first-child {
+.fundus-account-link:first-child {
     background-color: var(--fundus-orange);
     color: white;
     padding: 13px 25px;
     border-radius: 7px;
 }
 
-.fundus-account a:first-child:hover {
+.fundus-account-link:first-child:hover {
     background-color: var(--fundus-orange-hover);
 }
 
-/* Navigation */
+/* Navigation. */
 .fundus-navigation {
     width: 100%;
     margin-top: 28px;
@@ -102,7 +103,7 @@
     border-bottom: 1px solid var(--fundus-border);
 }
 
-.fundus-navigation ul {
+.fundus-navigation-list {
     display: flex;
     align-items: center;
     gap: 42px;
@@ -111,37 +112,37 @@
     margin: 0;
 }
 
-.fundus-navigation a {
+.fundus-navigation-link {
     text-decoration: none;
     color: var(--fundus-text);
     font-size: 18px;
     transition: color 0.2s ease;
 }
 
-.fundus-navigation a:hover {
+.fundus-navigation-link:hover {
     color: var(--fundus-orange);
 }
 
-/* Main Content */
+/* Main content. */
 .fundus-main {
     margin-top: 40px;
     margin-bottom: 40px;
 }
 
-/* Sections */
+/* Sections. */
 .fundus-categories,
 .fundus-products {
     margin-bottom: 50px;
 }
 
-.fundus-main h2 {
+.fundus-section-title {
     margin-bottom: 25px;
     font-size: 28px;
     font-weight: 600;
     color: var(--fundus-text);
 }
 
-/* Categories */
+/* Categories. */
 .fundus-category-list {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -169,14 +170,14 @@
     border-color: var(--fundus-orange);
 }
 
-/* Product Grid */
+/* Product grid. */
 .fundus-product-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 26px;
 }
 
-/* Product Card */
+/* Product card. */
 .fundus-product-card {
     overflow: hidden;
     background-color: var(--fundus-background);
@@ -187,10 +188,11 @@
 
 .fundus-product-card:hover {
     transform: translateY(-3px);
+    box-shadow: 0 5px 15px #00000014;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
 }
 
-.fundus-product-card img {
+.fundus-product-image {
     display: block;
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -198,7 +200,7 @@
     background-color: var(--fundus-surface);
 }
 
-/* Product Information */
+/* Product information. */
 .fundus-product-info {
     padding: 16px;
 }
@@ -223,7 +225,7 @@
     color: var(--fundus-text-light);
 }
 
-/* Responsive Design */
+/* Responsive design. */
 @media (max-width: 1200px) {
     .fundus-product-grid,
     .fundus-category-list {
@@ -254,7 +256,7 @@
         gap: 20px;
     }
 
-    .fundus-logo img {
+    .fundus-logo-image {
         width: 120px;
     }
 
@@ -263,12 +265,12 @@
         flex-basis: 100%;
     }
 
-    .fundus-navigation ul {
+    .fundus-navigation-list {
         flex-wrap: wrap;
         gap: 20px;
     }
 
-    .fundus-navigation a {
+    .fundus-navigation-link {
         font-size: 16px;
     }
 
@@ -278,7 +280,7 @@
         gap: 15px;
     }
 
-    .fundus-main h2 {
+    .fundus-section-title {
         font-size: 24px;
     }
 }
@@ -288,15 +290,15 @@
         gap: 10px;
     }
 
-    .fundus-account a {
+    .fundus-account-link {
         font-size: 14px;
     }
 
-    .fundus-account a:first-child {
+    .fundus-account-link:first-child {
         padding: 10px 15px;
     }
 
-    .fundus-main h2 {
+    .fundus-section-title {
         font-size: 22px;
     }
 
