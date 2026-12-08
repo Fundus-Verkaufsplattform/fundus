@@ -27,7 +27,7 @@ $templatecontext = [
 ];
 
 
-$PAGE->requires->css(new moodle_url('/local/fundus/styles/style_landingpage.css'));
+$PAGE->requires->css(new moodle_url('/local/fundus/styles/styles.css'));
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_fundus/landing_page', $templatecontext);
 echo $OUTPUT->footer();
