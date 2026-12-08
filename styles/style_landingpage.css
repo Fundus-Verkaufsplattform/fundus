@@ -54,7 +54,7 @@
 }
 
 .fundus-account a:first-child {
-    background-color: #16856b;
+    background-color: #fe6100;
     color: white;
     padding: 11px 22px;
     border-radius: 7px;
@@ -84,7 +84,7 @@
 }
 
 .fundus-navigation a:hover {
-    color: #16856b;
+    color: #fe6100;
 }
 
 /* Responsive Design */
