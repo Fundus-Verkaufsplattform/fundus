@@ -1,4 +1,4 @@
-.login-container {
+.fundus-auth .login-container {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -6,7 +6,7 @@
     padding: 20px;
 }
 
-.login-box {
+.fundus-auth .login-box {
     width: 100%;
     max-width: 400px;
     padding: 35px;
@@ -16,30 +16,30 @@
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
-.login-box h1 {
+.fundus-auth .login-box h1 {
     margin: 0 0 10px;
     text-align: center;
     font-size: 28px;
 }
 
-.login-box p {
+.fundus-auth .login-box p {
     margin: 0 0 30px;
     text-align: center;
     color: #777777;
 }
 
-.login-form {
+.fundus-auth .login-form {
     display: flex;
     flex-direction: column;
 }
 
-.login-form label {
+.fundus-auth .login-form label {
     margin-bottom: 8px;
     font-size: 14px;
     font-weight: bold;
 }
 
-.login-form input {
+.fundus-auth .login-form input {
     width: 100%;
     padding: 14px;
     margin-bottom: 20px;
@@ -48,23 +48,23 @@
     font-size: 16px;
 }
 
-.login-form input:focus {
+.fundus-auth .login-form input:focus {
     outline: 2px solid var(--primary-color);
     border-color: var(--primary-color);
 }
 
-.forgot-password {
+.fundus-auth .forgot-password {
     color: var(--primary-color);
     text-decoration: none;
     font-size: 14px;
     margin-bottom: 25px;
 }
 
-.forgot-password:hover {
+.fundus-auth .forgot-password:hover {
     text-decoration: underline;
 }
 
-.login-form button {
+.fundus-auth .login-form button {
     width: 100%;
     padding: 14px;
     background-color: var(--primary-color);
@@ -76,16 +76,16 @@
     cursor: pointer;
 }
 
-.login-form button:hover {
+.fundus-auth .login-form button:hover {
     background-color: #e65b00;
 }
 
-.auth-tabs {
+.fundus-auth .auth-tabs {
     display: flex;
     margin-bottom: 30px;
 }
 
-.auth-tabs a {
+.fundus-auth .auth-tabs a {
     flex: 1;
     text-align: center;
     padding: 12px 0;
@@ -97,15 +97,15 @@
     transition: 0.2s;
 }
 
-.auth-tabs a.active {
+.fundus-auth .auth-tabs a.active {
     color: var(--primary-color);
     border-bottom-color: var(--primary-color);
 }
 
-.auth-tabs a:hover {
+.fundus-auth .auth-tabs a:hover {
     color: var(--primary-color);
 }
 
-.login-box h1 {
+.fundus-auth .login-box h1 {
     margin-bottom: 30px;
 }
