@@ -140,3 +140,43 @@ Fehler: syntax error, unexpected token "&lt;&lt;", expecting end of file
 - `php -l` passed for both changed language files inside the Moodle container.
 - Cache purge succeeded with `docker compose -f compose.yml -f compose.dev.yml exec -T moodle php /var/www/html/admin/cli/purge_caches.php`.
 - The initial cache-purge attempt under `/var/www/html/public/admin/cli` failed because that path does not exist in this image.
+
+### 002
+
+**Timestamp (Europe/Vienna):** `2026-12-09T17:33:41+01:00`
+
+**Summary:** Converted the static authentication mockups into public Moodle pages rendered with Mustache templates and localized strings. No authentication behavior was added.
+
+**Prompt (verbatim, with sensitive data redacted if needed):**
+
+```text
+Kannst du mir das moodle konform machen. Ich habe geplant das es ein externes login page wird also nicht einfach die moodle anmeldung. Ich habe im Projektordner jetzt auch noch meinen PAP hinzugefügt du könntest dir den auch anschauen.
+
+Follow-up: pap_path=~/projects/PAP, login_architecture=Also ich will jetzt das du alles was ich bis jetzt gemacht habe moodle konform macht und dir mal anschaußt wie das pap ist und mir jenachdem Vorschläge gibst
+
+Architecture selected: ui-only — convert the current HTML mockups into Moodle-conformant pages/templates with language strings; no real authentication.
+```
+
+**Files changed:**
+
+- `pages/login.html` (removed)
+- `pages/register.html` (removed)
+- `pages/login.php`
+- `pages/register.php`
+- `classes/output/renderer.php`
+- `templates/login.mustache`
+- `templates/register.mustache`
+- `css/style.css`
+- `css/login.css`
+- `lang/de/local_fundus.php`
+- `lang/en/local_fundus.php`
+- `README.md`
+- `docs/AGENT_CHANGELOG.md`
+
+**Checks and results:**
+
+- `php -l` passed for both page scripts, the renderer, and both language files inside the Moodle container.
+- `git diff --check` passed.
+- Purged Moodle caches; both public PHP pages rendered their expected German headings.
+- Confirmed both CSS files and the logo return HTTP 200.
+- The first content-check pipeline used `grep -q`, which closed the pipe early and caused curl exit code 23; rerunning while consuming the full response passed.
