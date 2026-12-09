@@ -1,21 +1,19 @@
-* {
+.fundus-auth,
+.fundus-auth * {
     box-sizing: border-box;
 }
 
-:root {
+.fundus-auth {
     --primary-color: #ff6500;
     --background-color: #f5f5f5;
     --text-color: #222222;
-}
-
-body {
-    margin: 0;
+    min-height: 100vh;
     font-family: Arial, sans-serif;
     background-color: var(--background-color);
     color: var(--text-color);
 }
 
-.navbar {
+.fundus-auth .navbar {
     display: flex;
     align-items: center;
     height: 70px;
@@ -24,7 +22,7 @@ body {
     border-bottom: 2px solid var(--primary-color);
 }
 
-.brand {
+.fundus-auth .brand {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -34,7 +32,7 @@ body {
     font-weight: bold;
 }
 
-.brand img {
+.fundus-auth .brand img {
     height: 40px;
     width: auto;
 }
