@@ -1,0 +1,60 @@
+{{!
+    @template local_fundus/register
+
+    Registration UI prototype.
+}}
+<div class="fundus-auth">
+    <header class="navbar">
+        <a href="{{home_url}}" class="brand">
+            <img src="{{logo_url}}" alt="{{#str}}funduslogo, local_fundus{{/str}}">
+            <span>{{#str}}pluginname, local_fundus{{/str}}</span>
+        </a>
+    </header>
+
+    <main class="login-container">
+        <div class="login-box">
+            <nav class="auth-tabs">
+                <a href="{{login_url}}">{{#str}}login, local_fundus{{/str}}</a>
+                <a href="{{register_url}}" class="active">{{#str}}register, local_fundus{{/str}}</a>
+            </nav>
+
+            <h1>{{#str}}registerheading, local_fundus{{/str}}</h1>
+
+            <div class="login-form">
+                <label for="username">{{#str}}username, local_fundus{{/str}}</label>
+                <input id="username"
+                       name="username"
+                       type="text"
+                       placeholder="{{#str}}username, local_fundus{{/str}}"
+                       autocomplete="username"
+                       required>
+
+                <label for="email">{{#str}}email, local_fundus{{/str}}</label>
+                <input id="email"
+                       name="email"
+                       type="email"
+                       placeholder="{{#str}}emailplaceholder, local_fundus{{/str}}"
+                       autocomplete="email"
+                       required>
+
+                <label for="password">{{#str}}password, local_fundus{{/str}}</label>
+                <input id="password"
+                       name="password"
+                       type="password"
+                       placeholder="{{#str}}passwordplaceholder, local_fundus{{/str}}"
+                       autocomplete="new-password"
+                       required>
+
+                <label for="confirm-password">{{#str}}confirmpassword, local_fundus{{/str}}</label>
+                <input id="confirm-password"
+                       name="confirm-password"
+                       type="password"
+                       placeholder="{{#str}}confirmpassword, local_fundus{{/str}}"
+                       autocomplete="new-password"
+                       required>
+
+                <button type="button">{{#str}}register, local_fundus{{/str}}</button>
+            </div>
+        </div>
+    </main>
+</div>
