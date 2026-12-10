@@ -4,7 +4,7 @@ require(__DIR__ . '/../../../../config.php');
 $title = get_string('loginpagetitle', 'local_fundus');
 $PAGE->set_url(new moodle_url('/local/fundus/pages/login.php'));
 $PAGE->set_context(context_system::instance());
-$PAGE->set_pagelayout('login');
+$PAGE->set_pagelayout('embedded');
 $PAGE->set_title($title);
 $PAGE->set_heading($title);
 $PAGE->requires->css(new moodle_url('/local/fundus/css/style.css'));
