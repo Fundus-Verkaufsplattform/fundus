@@ -1,7 +1,6 @@
 <?php
 require(__DIR__ . '/../../../config.php');
 
-require_login();
 
 $title = get_string('pluginname', 'local_fundus');
 $PAGE->set_url(new moodle_url('/local/fundus/index.php'));
