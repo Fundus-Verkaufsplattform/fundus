@@ -17,15 +17,9 @@
 }
 
 .fundus-auth .login-box h1 {
-    margin: 0 0 10px;
-    text-align: center;
-    font-size: 28px;
-}
-
-.fundus-auth .login-box p {
     margin: 0 0 30px;
     text-align: center;
-    color: #777777;
+    font-size: 28px;
 }
 
 .fundus-auth .login-form {
@@ -104,8 +98,4 @@
 
 .fundus-auth .auth-tabs a:hover {
     color: var(--primary-color);
-}
-
-.fundus-auth .login-box h1 {
-    margin-bottom: 30px;
 }

@@ -180,3 +180,24 @@ Architecture selected: ui-only — convert the current HTML mockups into Moodle-
 - Purged Moodle caches; both public PHP pages rendered their expected German headings.
 - Confirmed both CSS files and the logo return HTTP 200.
 - The first content-check pipeline used `grep -q`, which closed the pipe early and caused curl exit code 23; rerunning while consuming the full response passed.
+
+### 003
+
+**Timestamp (Europe/Vienna):** `2026-12-11T14:48:08+01:00`
+
+**Summary:** Removed redundant and unused authentication-page CSS rules.
+
+**Prompt (verbatim, with sensitive data redacted if needed):**
+
+```text
+OK passt. dann gehe das jetzt alles schritt für schritt durch und immer nach dem ersten du mit einem schritt fertig bist commite es auf github und gehe zum nächsten schritt. schau das du dabei die guidelines, Styleguides etc nicht verletzt und auch alle anderen regeln. Schreibe mir am ende was du alles gemacht hast.
+```
+
+**Files changed:**
+
+- `css/login.css`
+- `docs/AGENT_CHANGELOG.md`
+
+**Checks and results:**
+
+- `git diff --check` passed.
