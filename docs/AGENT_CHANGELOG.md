@@ -230,3 +230,29 @@ OK dann machen wir jetzt so weiter mache jetzt den nächsten schritt und ich pus
 - `git diff --check` passed.
 - Moodle cache purge succeeded.
 - Both pages returned HTTP 200 and rendered the shared header and correct active tab.
+
+### 005
+
+**Timestamp (Europe/Vienna):** `2026-12-11T15:00:36+01:00`
+
+**Summary:** Centralized Moodle page setup and shared template context for login and registration.
+
+**Prompt (verbatim, with sensitive data redacted if needed):**
+
+```text
+Ok du kannst den nächsten schritt machen. Wie viele gab es nochmal sag mir am ende wie viele noch übrig sind
+```
+
+**Files changed:**
+
+- `classes/output/auth_page.php`
+- `pages/login.php`
+- `pages/register.php`
+- `docs/AGENT_CHANGELOG.md`
+
+**Checks and results:**
+
+- `php -l` passed for `classes/output/auth_page.php` and both page scripts.
+- `git diff --check` passed.
+- Moodle cache purge succeeded.
+- Both pages returned HTTP 200 with the expected title and active tab.
