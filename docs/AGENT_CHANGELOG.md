@@ -201,3 +201,32 @@ OK passt. dann gehe das jetzt alles schritt für schritt durch und immer nach de
 **Checks and results:**
 
 - `git diff --check` passed.
+
+### 004
+
+**Timestamp (Europe/Vienna):** `2026-12-11T14:54:28+01:00`
+
+**Summary:** Extracted shared authentication header and tab navigation into Mustache partials.
+
+**Prompt (verbatim, with sensitive data redacted if needed):**
+
+```text
+OK dann machen wir jetzt so weiter mache jetzt den nächsten schritt und ich pushe es dann selber
+```
+
+**Files changed:**
+
+- `templates/auth_header.mustache`
+- `templates/auth_tabs.mustache`
+- `templates/login.mustache`
+- `templates/register.mustache`
+- `pages/login.php`
+- `pages/register.php`
+- `docs/AGENT_CHANGELOG.md`
+
+**Checks and results:**
+
+- `php -l pages/login.php` and `php -l pages/register.php` passed.
+- `git diff --check` passed.
+- Moodle cache purge succeeded.
+- Both pages returned HTTP 200 and rendered the shared header and correct active tab.

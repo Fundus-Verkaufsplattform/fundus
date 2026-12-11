@@ -1,0 +1,9 @@
+{{!
+    @template local_fundus/auth_tabs
+
+    Shared navigation tabs for Fundus authentication pages.
+}}
+<nav class="auth-tabs">
+    <a href="{{login_url}}"{{#is_login_active}} class="active"{{/is_login_active}}>{{#str}}login, local_fundus{{/str}}</a>
+    <a href="{{register_url}}"{{#is_register_active}} class="active"{{/is_register_active}}>{{#str}}register, local_fundus{{/str}}</a>
+</nav>

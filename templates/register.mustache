@@ -4,19 +4,11 @@
     Registration UI prototype.
 }}
 <div class="fundus-auth">
-    <header class="navbar">
-        <a href="{{home_url}}" class="brand">
-            <img src="{{logo_url}}" alt="{{#str}}funduslogo, local_fundus{{/str}}">
-            <span>{{#str}}pluginname, local_fundus{{/str}}</span>
-        </a>
-    </header>
+    {{> local_fundus/auth_header}}
 
     <main class="login-container">
         <div class="login-box">
-            <nav class="auth-tabs">
-                <a href="{{login_url}}">{{#str}}login, local_fundus{{/str}}</a>
-                <a href="{{register_url}}" class="active">{{#str}}register, local_fundus{{/str}}</a>
-            </nav>
+            {{> local_fundus/auth_tabs}}
 
             <h1>{{#str}}registerheading, local_fundus{{/str}}</h1>
 

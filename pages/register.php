@@ -16,6 +16,7 @@ $context = [
     'login_url' => (new moodle_url('/local/fundus/pages/login.php'))->out(false),
     'register_url' => (new moodle_url('/local/fundus/pages/register.php'))->out(false),
     'logo_url' => (new moodle_url('/local/fundus/images/Logo.png'))->out(false),
+    'is_register_active' => true,
 ];
 
 echo $OUTPUT->header();
