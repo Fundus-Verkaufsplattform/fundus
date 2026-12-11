@@ -5,7 +5,27 @@
                 <img class="fundus-logo-image" src="{{logo}}" alt="{{logoalt}}">
             </a>
         </div>
+        <div class="fundus-search">
+            <input
+                class="fundus-search-input"
+                type="search"
+                placeholder="{{searchplaceholder}}"
+                aria-label="{{searchplaceholder}}">
+        </div>
+        <div class="fundus-account">
+            <a class="fundus-account-link" href="{{wwwroot}}/login/index.php">{{login}}</a>
+            <a class="fundus-account-link" href="{{wwwroot}}/login/signup.php">{{signup}}</a>
+        </div>
     </div>
+        <nav class="fundus-navigation" aria-label="{{navigationlabel}}">
+        <ul class="fundus-navigation-list">
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/index.php">{{home}}</a></li>
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/explore.php">{{explore}}</a></li>
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/sell">{{sell}}</a></li>
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/myitems">{{myitems}}</a></li>
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/myprofile">{{myprofile}}</a></li>
+        </ul>
+    </nav>  
 </header>
 
 <main class="fundus-main">
