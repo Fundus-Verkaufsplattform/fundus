@@ -67,3 +67,27 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 **Checks and results:**
 
 - Lorem ipsum dolor sit amet.
+
+### 001
+
+**Timestamp (Europe/Vienna):** `2026-12-10T10:48:43+01:00`
+
+**Summary:** Move landing page data preparation and rendering into Moodle output classes.
+
+**Prompt (verbatim, with sensitive data redacted if needed):**
+
+```text
+Ich möchte als nächsten Schritt eine Mock-Datenquelle mit Produktdaten anbinden. Kannst du die Landingpage-Ausgabe bereits jetzt in eine Moodle-konforme Output-Schicht auslagern, damit sich die Produktdaten später sauber integrieren lassen? Bitte trenne Darstellung und Datenbeschaffung, halte dich an die bestehenden Projektkonventionen und ändere das aktuelle Verhalten nicht. Prüfe anschließend die Änderungen und dokumentiere sie im Changelog.
+```
+
+**Files changed:**
+
+- `index.php`
+- `classes/output/landing_page.php`
+- `classes/output/renderer.php`
+- `docs/AGENT_CHANGELOG.md`
+
+**Checks and results:**
+
+- `git diff --check`: passed.
+- PHP syntax checks: not run because PHP CLI is unavailable (`php: command not found`).
