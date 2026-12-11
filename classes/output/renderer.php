@@ -24,4 +24,16 @@ class renderer extends plugin_renderer_base {
 
         return parent::render_from_template('local_fundus/landing_page', $data);
     }
+
+    /**
+     * Renders the Explore page.
+     *
+     * @param explore_page $page Explore page data.
+     * @return string HTML output.
+     */
+    public function render_explore_page(explore_page $page): string {
+        $data = $page->export_for_template($this);
+
+        return parent::render_from_template('local_fundus/explore_page', $data);
+    }
 }
