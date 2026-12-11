@@ -282,3 +282,31 @@ ok du kannst den nächsten schritt machen
 - `git diff --check` passed.
 - Moodle cache purge succeeded.
 - Both pages returned HTTP 200 with the expected title and active tab.
+
+### 008
+
+**Timestamp (Europe/Vienna):** `2026-12-11T15:53:38+01:00`
+
+**Summary:** Switched authentication pages and logo URL generation to the
+plugin-specific renderer.
+
+**Prompt (verbatim, with sensitive data redacted if needed):**
+
+```text
+Ja ok ich manche punkte sind ok da es noch ein prototype ist. Kannst du mir nur den 1ten punkt machen danke. Also das mit Plugin renderer
+```
+
+**Files changed:**
+
+- `classes/output/renderer.php`
+- `classes/output/auth_page.php`
+- `pages/login.php`
+- `pages/register.php`
+- `docs/AGENT_CHANGELOG.md`
+
+**Checks and results:**
+
+- PHP lint passed for all four changed PHP files.
+- `git diff --check` passed.
+- Moodle cache purge succeeded.
+- Moodle loaded `local_fundus\output\renderer`; both pages and the logo returned HTTP 200.
