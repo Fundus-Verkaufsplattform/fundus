@@ -29,7 +29,16 @@ class explore_page implements renderable, templatable {
         $data->wwwroot = $CFG->wwwroot;
         $data->logo = $output->image_url('fundus_logo', 'local_fundus')->out(false);
         $data->logoalt = get_string('logoalt', 'local_fundus');
+        $data->searchplaceholder = get_string('searchplaceholder', 'local_fundus');
+        $data->login = get_string('login', 'local_fundus');
+        $data->signup = get_string('signup', 'local_fundus');
+        $data->home = get_string('home', 'local_fundus');
         $data->explore = get_string('explore', 'local_fundus');
+        $data->sell = get_string('sell', 'local_fundus');
+        $data->myitems = get_string('myitems', 'local_fundus');
+        $data->myprofile = get_string('myprofile', 'local_fundus');
+        $data->popularcategories = get_string('popularcategories', 'local_fundus');
+        $data->navigationlabel = get_string('navigationlabel', 'local_fundus');
 
         return $data;
     }
