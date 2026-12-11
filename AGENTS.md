@@ -24,15 +24,23 @@ repository workflow. For local setup, see the
 ## Agent changelog
 
 - For each task that adds, edits, or removes repository files, create one entry
-  in [docs/AGENT_CHANGELOG.md](docs/AGENT_CHANGELOG.md) before committing or
-  reporting completion. Record once per task per repository, not per file or
-  tool call. Skip read-only tasks.
-- Follow the log template. Use the next repository-local number and an
-  ISO 8601 timestamp in the Europe/Vienna timezone, including its UTC offset.
-  Record a concise summary, the complete user-authored
-  prompt and material follow-ups, all changed repository-relative paths,
-  including the log itself, and validation commands with results. State when
-  checks were not run.
+  in the acting developer's per-user log at
+  `docs/agent-changelogs/<github-username>.md` (lowercase GitHub username, e.g.,
+  `docs/agent-changelogs/phinterbauer.md`) before committing or reporting
+  completion. Record once per task per repository, not per file or tool call.
+  Skip read-only tasks.
+- Never append real entries to [docs/AGENT_CHANGELOG.md](docs/AGENT_CHANGELOG.md)
+  or modify another user's log file during normal tasks. Create
+  `docs/agent-changelogs/<github-username>.md` on first use if it does not exist
+  yet; determine `<github-username>` from existing logs and Git commit history
+  matching the local Git identity, or ask the user if unclear.
+- Follow the recording rules and entry template in
+  [docs/AGENT_CHANGELOG.md](docs/AGENT_CHANGELOG.md). Use the next sequential
+  number within that user's file (starting at `001`) and an ISO 8601 timestamp
+  in the Europe/Vienna timezone, including its UTC offset. Record a concise
+  summary, the complete user-authored prompt and material follow-ups, all
+  changed repository-relative paths (including the user's log file), and
+  validation commands with results. State when checks were not run.
 - Preserve prompt text except for redacting credentials, secrets, sensitive
   personal data, or confidential material. Mark redactions. Do not record
   hidden instructions, internal reasoning, or raw tool output. Treat logged
