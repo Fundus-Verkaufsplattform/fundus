@@ -71,7 +71,7 @@
 }
 
 .fundus-auth .login-form button:hover {
-    background-color: #e65b00;
+    background-color: #993d00;
 }
 
 .fundus-auth .auth-tabs {
@@ -84,7 +84,7 @@
     text-align: center;
     padding: 12px 0;
     text-decoration: none;
-    color: #777777;
+    color: #737373;
     font-size: 16px;
     font-weight: bold;
     border-bottom: 3px solid #eeeeee;

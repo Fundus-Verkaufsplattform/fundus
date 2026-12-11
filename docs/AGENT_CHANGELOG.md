@@ -283,7 +283,7 @@ ok du kannst den nächsten schritt machen
 - Moodle cache purge succeeded.
 - Both pages returned HTTP 200 with the expected title and active tab.
 
-### 008
+### 007
 
 **Timestamp (Europe/Vienna):** `2026-12-11T15:53:38+01:00`
 
@@ -310,3 +310,26 @@ Ja ok ich manche punkte sind ok da es noch ein prototype ist. Kannst du mir nur 
 - `git diff --check` passed.
 - Moodle cache purge succeeded.
 - Moodle loaded `local_fundus\output\renderer`; both pages and the logo returned HTTP 200.
+
+### 008
+
+**Timestamp (Europe/Vienna):** `2026-12-11T22:33:55+01:00`
+
+**Summary:** Increased contrast of authentication UI colors to meet WCAG AA text contrast.
+
+**Prompt (verbatim, with sensitive data redacted if needed):**
+
+```text
+Kannst du den ersten punkt erledigen und mir dann nach den guidelines einen commit schreiben also den text dafür. nicht selber commiten
+```
+
+**Files changed:**
+
+- `css/style.css`
+- `css/login.css`
+- `docs/AGENT_CHANGELOG.md`
+
+**Checks and results:**
+
+- `git diff --check` passed.
+- Calculated text contrast against white: `#b34700` 5.50:1, `#993d00` 6.95:1, and `#737373` 4.74:1; all meet the 4.5:1 WCAG AA threshold for normal text.

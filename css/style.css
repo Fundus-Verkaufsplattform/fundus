@@ -4,7 +4,8 @@
 }
 
 .fundus-auth {
-    --primary-color: #ff6500;
+    --brand-color: #fe6100;
+    --primary-color: #b34700;
     --background-color: #f5f5f5;
     --text-color: #222222;
     min-height: 100vh;
@@ -19,7 +20,7 @@
     height: 70px;
     padding: 0 30px;
     background-color: white;
-    border-bottom: 2px solid var(--primary-color);
+    border-bottom: 2px solid var(--brand-color);
 }
 
 .fundus-auth .brand {
