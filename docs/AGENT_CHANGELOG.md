@@ -334,7 +334,7 @@ Kannst du den ersten punkt erledigen und mir dann nach den guidelines einen comm
 - `git diff --check` passed.
 - Calculated text contrast against white: `#b34700` 5.50:1, `#993d00` 6.95:1, and `#737373` 4.74:1; all meet the 4.5:1 WCAG AA threshold for normal text.
 
-### 010
+### 009
 
 **Timestamp (Europe/Vienna):** `2026-12-11T22:46:40+01:00`
 
