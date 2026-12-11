@@ -256,3 +256,29 @@ Ok du kannst den nächsten schritt machen. Wie viele gab es nochmal sag mir am e
 - `git diff --check` passed.
 - Moodle cache purge succeeded.
 - Both pages returned HTTP 200 with the expected title and active tab.
+
+### 006
+
+**Timestamp (Europe/Vienna):** `2026-12-11T15:03:05+01:00`
+
+**Summary:** Removed the redundant plugin renderer and used Moodle's core template rendering API.
+
+**Prompt (verbatim, with sensitive data redacted if needed):**
+
+```text
+ok du kannst den nächsten schritt machen
+```
+
+**Files changed:**
+
+- `classes/output/renderer.php` (removed)
+- `pages/login.php`
+- `pages/register.php`
+- `docs/AGENT_CHANGELOG.md`
+
+**Checks and results:**
+
+- `php -l pages/login.php` and `php -l pages/register.php` passed.
+- `git diff --check` passed.
+- Moodle cache purge succeeded.
+- Both pages returned HTTP 200 with the expected title and active tab.
