@@ -31,7 +31,7 @@ class auth_page {
      * @throws \coding_exception If the page name is unsupported.
      */
     public function configure(string $page): array {
-        global $PAGE;
+        global $PAGE, $OUTPUT;
 
         if (!array_key_exists($page, self::PAGE_CONFIG)) {
             throw new \coding_exception('Unsupported authentication page: ' . $page);
@@ -51,7 +51,7 @@ class auth_page {
             'home_url' => (new \moodle_url('/local/fundus/index.php'))->out(false),
             'login_url' => (new \moodle_url('/local/fundus/pages/login.php'))->out(false),
             'register_url' => (new \moodle_url('/local/fundus/pages/register.php'))->out(false),
-            'logo_url' => (new \moodle_url('/local/fundus/images/Logo.png'))->out(false),
+            'logo_url' => $OUTPUT->pix_url('fundus_logo', 'local_fundus')->out(false),
         ];
         $context[$config['activekey']] = true;
 
