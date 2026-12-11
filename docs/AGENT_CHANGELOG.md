@@ -333,3 +333,27 @@ Kannst du den ersten punkt erledigen und mir dann nach den guidelines einen comm
 
 - `git diff --check` passed.
 - Calculated text contrast against white: `#b34700` 5.50:1, `#993d00` 6.95:1, and `#737373` 4.74:1; all meet the 4.5:1 WCAG AA threshold for normal text.
+
+### 010
+
+**Timestamp (Europe/Vienna):** `2026-12-11T22:46:40+01:00`
+
+**Summary:** Replaced nonstandard CSS sizing units and documented authentication stylesheet purpose.
+
+**Prompt (verbatim, with sensitive data redacted if needed):**
+
+```text
+kannst du all diese punkte außer dem ersten verbessern gib mir bitte am ende wieder das commit
+```
+
+**Files changed:**
+
+- `css/style.css`
+- `css/login.css`
+- `docs/AGENT_CHANGELOG.md`
+
+**Checks and results:**
+
+- `git diff --check` passed.
+- Confirmed both stylesheets have purpose comments and contain no viewport or percentage units.
+- Existing pixel-based sizing remains within the Moodle CSS guide's allowed units.

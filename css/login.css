@@ -1,13 +1,14 @@
+/**
+ * Form and tab styles for Fundus authentication pages.
+ */
 .fundus-auth .login-container {
     display: flex;
     justify-content: center;
-    align-items: center;
-    min-height: calc(100dvh - 70px);
     padding: 20px;
 }
 
 .fundus-auth .login-box {
-    width: 100%;
+    flex: 1 1 400px;
     max-width: 400px;
     padding: 35px;
     background-color: white;
@@ -34,7 +35,6 @@
 }
 
 .fundus-auth .login-form input {
-    width: 100%;
     padding: 14px;
     margin-bottom: 20px;
     border: 1px solid #cccccc;
@@ -59,7 +59,6 @@
 }
 
 .fundus-auth .login-form button {
-    width: 100%;
     padding: 14px;
     background-color: var(--primary-color);
     color: white;
