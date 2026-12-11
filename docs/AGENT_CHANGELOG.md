@@ -91,3 +91,25 @@ Ich möchte als nächsten Schritt eine Mock-Datenquelle mit Produktdaten anbinde
 
 - `git diff --check`: passed.
 - PHP syntax checks: not run because PHP CLI is unavailable (`php: command not found`).
+
+### 002
+
+**Timestamp (Europe/Vienna):** `2026-12-11T22:25:20+01:00`
+
+**Summary:** Add branching, branch-naming, pull request, verification, and merge guidelines to the style guide.
+
+**Prompt (verbatim, with sensitive data redacted if needed):**
+
+```text
+füge in dem style guide passende professionelle guidelines für das arbeiten mit branches hinzu direkt unter die guidelines für die commits. darin gehört zb das bennen von branches (schau nach wie man das professionell macht), das mergen, pull requests usw. und auch wann man branches überhaupt machen soll - featuere branches - nur docs und infrastrukture direkt auf main sonst alles auf branches und danach mergen mit main wenn alles doppelt getestet wurde. füge das passend ein achte auf alle bereits bestehenden guidelines, commite und pushe unter meinem namen
+```
+
+**Files changed:**
+
+- `docs/STYLE_GUIDE.md`
+- `docs/AGENT_CHANGELOG.md`
+
+**Checks and results:**
+
+- `git diff --check`: passed.
+- PHP syntax checks: not run (documentation-only changes).
