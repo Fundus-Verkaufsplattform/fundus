@@ -1,0 +1,156 @@
+body.fundus-explore-page #page-header {
+    display: none;
+}
+
+body.fundus-explore-page .fundus-header,
+body.fundus-explore-page .fundus-main {
+    width: 100%;
+    margin: 0;
+    padding: 0 0% 0 0%;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    color: #252525;
+}
+
+body.fundus-explore-page .fundus-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+}
+
+body.fundus-explore-page .fundus-logo-image {
+    display: block;
+    width: 150px;
+    height: auto;
+}
+
+body.fundus-explore-page .fundus-search {
+    flex: 1;
+}
+
+body.fundus-explore-page .fundus-search-input {
+    width: 100%;
+    padding: 16px 20px;
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    background-color: #f7f7f7;
+    font-size: 18px;
+    box-sizing: border-box;
+}
+
+body.fundus-explore-page .fundus-search-input:focus {
+    outline: none;
+    border-color: #fe6100;
+    background-color: #fff;
+}
+
+body.fundus-explore-page .fundus-account {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    white-space: nowrap;
+}
+
+body.fundus-explore-page .fundus-account-link {
+    color: #252525;
+    font-size: 17px;
+    text-decoration: none;
+}
+
+body.fundus-explore-page .fundus-account-link:first-child {
+    padding: 13px 25px;
+    border-radius: 7px;
+    background-color: #fe6100;
+    color: #fff;
+}
+
+body.fundus-explore-page .fundus-account-link:first-child:hover {
+    background-color: #e95700;
+}
+
+body.fundus-explore-page .fundus-navigation {
+    width: 100%;
+    margin-top: 28px;
+    border-top: 1px solid #e8e8e8;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+body.fundus-explore-page .fundus-navigation-list {
+    display: flex;
+    align-items: center;
+    gap: 42px;
+    list-style: none;
+    margin: 0;
+    padding: 20px 0;
+}
+
+body.fundus-explore-page .fundus-navigation-link {
+    color: #252525;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+body.fundus-explore-page .fundus-navigation-link:hover {
+    color: #fe6100;
+}
+
+body.fundus-explore-page .fundus-main {
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+body.fundus-explore-page .fundus-explore-title {
+    margin: 0 0 40px;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+body.fundus-explore-page .fundus-categories {
+    margin-bottom: 50px;
+}
+
+body.fundus-explore-page .fundus-section-title {
+    margin: 0 0 25px;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    body.fundus-explore-page .fundus-header,
+    body.fundus-explore-page .fundus-main {
+        padding-right: 20px;
+        padding-left: 12px;
+    }
+
+    body.fundus-explore-page .fundus-logo-image {
+        width: 120px;
+    }
+
+    body.fundus-explore-page .fundus-header-top {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    body.fundus-explore-page .fundus-search {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    body.fundus-explore-page .fundus-account {
+        gap: 10px;
+    }
+
+    body.fundus-explore-page .fundus-account-link:first-child {
+        padding: 10px 15px;
+    }
+
+    body.fundus-explore-page .fundus-navigation-list {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    body.fundus-explore-page .fundus-navigation-link {
+        font-size: 16px;
+    }
+}
