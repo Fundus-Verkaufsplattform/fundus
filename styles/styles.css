@@ -19,8 +19,8 @@
 .fundus-main {
     width: 100%;
     margin: 0;
-    padding-left: 6%;
-    padding-right: 4%;
+    padding-left: 0;
+    padding-right: 0;
     box-sizing: border-box;
     font-family: Arial, sans-serif;
     color: var(--fundus-text);
@@ -28,7 +28,7 @@
 
 /* Header. */
 .fundus-header {
-    padding-top: 25px;
+    padding-top: 0;
     padding-bottom: 0;
 }
 
@@ -136,7 +136,7 @@
 }
 
 .fundus-section-title {
-    margin-bottom: 25px;
+    margin: 0 0 25px;
     font-size: 28px;
     font-weight: 600;
     color: var(--fundus-text);
@@ -247,7 +247,7 @@
 @media (max-width: 768px) {
     .fundus-header,
     .fundus-main {
-        padding-left: 20px;
+        padding-left: 12px;
         padding-right: 20px;
     }
 
@@ -265,6 +265,14 @@
         flex-basis: 100%;
     }
 
+    .fundus-account {
+        gap: 10px;
+    }
+
+    .fundus-account-link:first-child {
+        padding: 10px 15px;
+    }
+
     .fundus-navigation-list {
         flex-wrap: wrap;
         gap: 20px;
@@ -279,29 +287,9 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 15px;
     }
-
-    .fundus-section-title {
-        font-size: 24px;
-    }
 }
 
 @media (max-width: 480px) {
-    .fundus-account {
-        gap: 10px;
-    }
-
-    .fundus-account-link {
-        font-size: 14px;
-    }
-
-    .fundus-account-link:first-child {
-        padding: 10px 15px;
-    }
-
-    .fundus-section-title {
-        font-size: 22px;
-    }
-
     .fundus-category-card {
         font-size: 16px;
     }
