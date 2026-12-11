@@ -2,6 +2,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['pluginname'] = 'Fundus';
+$string['hellomessage'] = 'Fundus is running.';
 $string['searchplaceholder'] = 'Search for learning materials';
 $string['login'] = 'Log in';
 $string['signup'] = 'Sign up';
