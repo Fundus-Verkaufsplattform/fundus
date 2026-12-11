@@ -11,5 +11,4 @@ $PAGE->set_heading($title);
 
 echo $OUTPUT->header();
 echo $OUTPUT->notification(get_string('hellomessage', 'local_fundus'), 'success');
-echo $OUTPUT->notification(get_string('secondmessage', 'local_fundus'), 'success');
 echo $OUTPUT->footer();
