@@ -136,9 +136,21 @@ body:is(.fundus-explore-page, .fundus-landing-page, .fundus-sales-page) .fundus-
     font-weight: 600;
 }
 
+body.fundus-sales-page .fundus-sales {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+}
+
 body.fundus-sales-page .fundus-sales-general,
+body.fundus-sales-page .fundus-sales-product,
+body.fundus-sales-page .fundus-sales-images {
+    max-width: 500px;
+}
+
 body.fundus-sales-page .fundus-sales-product {
-    max-width: 760px;
+    margin-top: 40px;
 }
 
 body.fundus-sales-page .fundus-sales-field {
@@ -157,6 +169,23 @@ body.fundus-sales-page .fundus-sales-field select {
     padding: 12px;
     border: 2px solid #252525;
     font: inherit;
+}
+
+body.fundus-sales-page .fundus-sales-upload {
+    display: flex;
+    min-height: 260px;
+    padding: 24px;
+    border: 3px solid #252525;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+}
+
+body.fundus-sales-page .fundus-sales-upload input {
+    max-width: 100%;
 }
 
 body.fundus-sales-page .fundus-sales-field textarea {
@@ -250,6 +279,17 @@ body.fundus-landing-page .fundus-product-placeholder {
 
     body:is(.fundus-explore-page, .fundus-landing-page, .fundus-sales-page) .fundus-navigation-link {
         font-size: 16px;
+    }
+
+    body.fundus-sales-page .fundus-sales {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    body.fundus-sales-page .fundus-sales-general,
+    body.fundus-sales-page .fundus-sales-product,
+    body.fundus-sales-page .fundus-sales-images {
+        max-width: none;
     }
 
     body.fundus-explore-page .fundus-category-list,
