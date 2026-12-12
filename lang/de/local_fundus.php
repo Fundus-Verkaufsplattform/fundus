@@ -4,6 +4,7 @@ defined('MOODLE_INTERNAL') || die();
 $string['pluginname'] = 'Fundus';
 $string['hellomessage'] = 'Fundus läuft.';
 $string['searchplaceholder'] = 'Nach Lernmaterial suchen';
+$string['chat'] = 'Chats';
 $string['login'] = 'Anmelden';
 $string['signup'] = 'Registrieren';
 $string['home'] = 'Startseite';
