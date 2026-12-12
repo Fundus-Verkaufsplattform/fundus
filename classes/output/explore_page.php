@@ -30,6 +30,7 @@ class explore_page implements renderable, templatable {
         $data->logo = $output->image_url('fundus_logo', 'local_fundus')->out(false);
         $data->logoalt = get_string('logoalt', 'local_fundus');
         $data->searchplaceholder = get_string('searchplaceholder', 'local_fundus');
+        $data->chat = get_string('chat', 'local_fundus');
         $data->login = get_string('login', 'local_fundus');
         $data->signup = get_string('signup', 'local_fundus');
         $data->home = get_string('home', 'local_fundus');
