@@ -14,7 +14,7 @@
                 aria-label="{{searchplaceholder}}">
         </div>
         <div class="fundus-chat">
-            <a class="fundus-chat-link fundus-account-link" href="{{wwwroot}}/message/index.php">{{chat}}</a>
+            <a class="fundus-chat-link" href="{{wwwroot}}/message/index.php">{{chat}}</a>
         </div>
         <div class="fundus-account">
             <a class="fundus-account-link" href="{{wwwroot}}/login/index.php">{{login}}</a>
@@ -32,7 +32,8 @@
     </nav>
 </header>
 
-<main class="fundus-main">
+<div class="fundus-main">
+    <h1 class="fundus-visually-hidden">{{pageheading}}</h1>
     <section class="fundus-categories">
         <h2 class="fundus-section-title">{{popularcategories}}</h2>
         <div class="fundus-category-list">
@@ -53,4 +54,4 @@
             <div class="fundus-product-placeholder" aria-hidden="true"></div>
         </div>
     </section>
-</main>
+</div>

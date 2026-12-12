@@ -20,7 +20,7 @@
             <a class="fundus-account-link" href="{{wwwroot}}/login/signup.php">{{signup}}</a>
         </div>
     </div>
-        <nav class="fundus-navigation" aria-label="{{navigationlabel}}">
+    <nav class="fundus-navigation" aria-label="{{navigationlabel}}">
         <ul class="fundus-navigation-list">
             <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/index.php">{{home}}</a></li>
             <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/explore.php">{{explore}}</a></li>
@@ -28,10 +28,11 @@
             <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/myitems">{{myitems}}</a></li>
             <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/myprofile">{{myprofile}}</a></li>
         </ul>
-    </nav>  
+    </nav>
 </header>
 
-<main class="fundus-main">
+<div class="fundus-main">
+    <h1 class="fundus-visually-hidden">{{pageheading}}</h1>
     <div class="fundus-categories">
         <div class="fundus-category-list">
             <div class="fundus-category-placeholder" aria-hidden="true"></div>
@@ -50,4 +51,4 @@
             <div class="fundus-product-placeholder" aria-hidden="true"></div>
         </div>
     </div>
-</main>
+</div>
