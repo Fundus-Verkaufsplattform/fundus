@@ -22,6 +22,7 @@ class landing_page implements renderable, templatable {
      * @param renderer_base $output Renderer used to generate output data.
      * @return stdClass
      */
+    #[\Override]
     public function export_for_template(renderer_base $output): stdClass {
         global $CFG;
 
