@@ -136,7 +136,8 @@ body:is(.fundus-explore-page, .fundus-landing-page, .fundus-sales-page) .fundus-
     font-weight: 600;
 }
 
-body.fundus-sales-page .fundus-sales-general {
+body.fundus-sales-page .fundus-sales-general,
+body.fundus-sales-page .fundus-sales-product {
     max-width: 760px;
 }
 
@@ -148,7 +149,8 @@ body.fundus-sales-page .fundus-sales-field {
 }
 
 body.fundus-sales-page .fundus-sales-field input,
-body.fundus-sales-page .fundus-sales-field textarea {
+body.fundus-sales-page .fundus-sales-field textarea,
+body.fundus-sales-page .fundus-sales-field select {
     box-sizing: border-box;
     width: 100%;
     max-width: 500px;
