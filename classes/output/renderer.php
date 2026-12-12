@@ -36,4 +36,16 @@ class renderer extends plugin_renderer_base {
 
         return parent::render_from_template('local_fundus/explore_page', $data);
     }
+
+    /**
+     * Renders the sales page.
+     *
+     * @param sales_page $page Sales page data.
+     * @return string HTML output.
+     */
+    public function render_sales_page(sales_page $page): string {
+        $data = $page->export_for_template($this);
+
+        return parent::render_from_template('local_fundus/sales_page', $data);
+    }
 }
