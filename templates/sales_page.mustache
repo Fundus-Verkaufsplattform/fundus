@@ -33,5 +33,24 @@
 <div class="fundus-main">
     <h1 class="fundus-section-title">{{pageheading}}</h1>
     <div class="fundus-sales">
+        <section class="fundus-sales-general" aria-labelledby="fundus-sales-general-heading">
+            <h2 class="fundus-section-title" id="fundus-sales-general-heading">{{salesgeneraltitle}}</h2>
+            <div class="fundus-sales-field">
+                <label for="fundus-sales-title">{{saleslistingtitle}}</label>
+                <input
+                    id="fundus-sales-title"
+                    name="title"
+                    type="text"
+                    placeholder="{{saleslistingtitleplaceholder}}">
+            </div>
+            <div class="fundus-sales-field">
+                <label for="fundus-sales-description">{{salesdescription}}</label>
+                <textarea
+                    id="fundus-sales-description"
+                    name="description"
+                    rows="5"
+                    placeholder="{{salesdescriptionplaceholder}}"></textarea>
+            </div>
+        </section>
     </div>
 </div>
