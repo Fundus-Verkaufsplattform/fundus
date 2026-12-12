@@ -98,3 +98,7 @@
 .fundus-auth .auth-tabs a:hover {
     color: var(--primary-color);
 }
+
+.fundus-auth .back-to-login {
+    margin-top: 10px;
+}
