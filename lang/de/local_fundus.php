@@ -16,4 +16,7 @@ $string['password'] = 'Passwort';
 $string['passwordplaceholder'] = 'Passwort';
 $string['confirmpassword'] = 'Passwort bestätigen';
 $string['forgotpassword'] = 'Passwort vergessen?';
+$string['forgotpasswordtitle'] = 'Passwort zurücksetzen';
+$string['resetpasswordlink'] = 'Link zum Zurücksetzen anfordern';
+$string['backtologin'] = 'Zurück zum Login';
 $string['funduslogo'] = 'Fundus Logo';
