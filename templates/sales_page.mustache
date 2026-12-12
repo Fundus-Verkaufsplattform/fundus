@@ -52,5 +52,38 @@
                     placeholder="{{salesdescriptionplaceholder}}"></textarea>
             </div>
         </section>
+        <section class="fundus-sales-product" aria-labelledby="fundus-sales-product-heading">
+            <h2 class="fundus-section-title" id="fundus-sales-product-heading">{{salesproducttitle}}</h2>
+            <div class="fundus-sales-field">
+                <label for="fundus-sales-category">{{salescategory}}</label>
+                <select id="fundus-sales-category" name="category">
+                    <option value="" selected disabled>{{salescategoryplaceholder}}</option>
+                </select>
+            </div>
+            <div class="fundus-sales-field">
+                <label for="fundus-sales-condition">{{salescondition}}</label>
+                <select id="fundus-sales-condition" name="condition">
+                    <option value="" selected disabled>{{salesconditionplaceholder}}</option>
+                </select>
+            </div>
+            <div class="fundus-sales-field">
+                <label for="fundus-sales-brand">{{salesbrand}}</label>
+                <input
+                    id="fundus-sales-brand"
+                    name="brand"
+                    type="text"
+                    placeholder="{{salesbrandplaceholder}}">
+            </div>
+            <div class="fundus-sales-field">
+                <label for="fundus-sales-price">{{salesprice}}</label>
+                <input
+                    id="fundus-sales-price"
+                    name="price"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    inputmode="decimal">
+            </div>
+        </section>
     </div>
 </div>
