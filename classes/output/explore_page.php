@@ -39,7 +39,6 @@ class explore_page implements renderable, templatable {
         $data->sell = get_string('sell', 'local_fundus');
         $data->myitems = get_string('myitems', 'local_fundus');
         $data->myprofile = get_string('myprofile', 'local_fundus');
-        $data->popularcategories = get_string('popularcategories', 'local_fundus');
         $data->navigationlabel = get_string('navigationlabel', 'local_fundus');
 
         return $data;
