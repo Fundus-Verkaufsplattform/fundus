@@ -58,4 +58,7 @@ repository workflow. For local setup, see the
 
 - Do not change deployment configuration here unless the task requires it.
 - Do not commit, push, or change remotes unless explicitly requested.
+- Never add `Co-authored-by` trailers (for AI agents, bots, or other accounts)
+  to commit messages, and remove any auto-generated `Co-authored-by` trailers
+  before committing or merging.
 - Never add credentials, secrets, or local environment files.
