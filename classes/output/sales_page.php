@@ -34,6 +34,14 @@ class sales_page implements renderable, templatable {
         $data->saleslistingtitleplaceholder = get_string('saleslistingtitleplaceholder', 'local_fundus');
         $data->salesdescription = get_string('salesdescription', 'local_fundus');
         $data->salesdescriptionplaceholder = get_string('salesdescriptionplaceholder', 'local_fundus');
+        $data->salesproducttitle = get_string('salesproducttitle', 'local_fundus');
+        $data->salescategory = get_string('salescategory', 'local_fundus');
+        $data->salescategoryplaceholder = get_string('salescategoryplaceholder', 'local_fundus');
+        $data->salescondition = get_string('salescondition', 'local_fundus');
+        $data->salesconditionplaceholder = get_string('salesconditionplaceholder', 'local_fundus');
+        $data->salesbrand = get_string('salesbrand', 'local_fundus');
+        $data->salesbrandplaceholder = get_string('salesbrandplaceholder', 'local_fundus');
+        $data->salesprice = get_string('salesprice', 'local_fundus');
         $data->logo = $output->image_url('fundus_logo', 'local_fundus')->out(false);
         $data->logoalt = get_string('logoalt', 'local_fundus');
         $data->searchplaceholder = get_string('searchplaceholder', 'local_fundus');
