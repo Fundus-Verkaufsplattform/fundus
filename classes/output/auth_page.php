@@ -9,7 +9,7 @@ defined('MOODLE_INTERNAL') || die();
  * @package local_fundus
  */
 class auth_page {
-    /** @var array<string, array{title: string, url: string, activekey: string}> */
+    /** @var array<string, array{title: string, url: string, activekey?: string}> */
     private const PAGE_CONFIG = [
         'login' => [
             'title' => 'loginpagetitle',
@@ -20,6 +20,10 @@ class auth_page {
             'title' => 'registerpagetitle',
             'url' => '/local/fundus/pages/register.php',
             'activekey' => 'is_register_active',
+        ],
+        'forgot_password' => [
+            'title' => 'forgotpasswordtitle',
+            'url' => '/local/fundus/pages/forgot_password.php',
         ],
     ];
 
@@ -52,9 +56,12 @@ class auth_page {
             'home_url' => (new \moodle_url('/local/fundus/index.php'))->out(false),
             'login_url' => (new \moodle_url('/local/fundus/pages/login.php'))->out(false),
             'register_url' => (new \moodle_url('/local/fundus/pages/register.php'))->out(false),
+            'forgot_password_url' => (new \moodle_url('/local/fundus/pages/forgot_password.php'))->out(false),
             'logo_url' => $renderer->pix_url('fundus_logo', 'local_fundus')->out(false),
         ];
-        $context[$config['activekey']] = true;
+        if (isset($config['activekey'])) {
+            $context[$config['activekey']] = true;
+        }
 
         return $context;
     }
