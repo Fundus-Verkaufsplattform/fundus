@@ -138,19 +138,20 @@ body:is(.fundus-explore-page, .fundus-landing-page, .fundus-sales-page) .fundus-
 
 body.fundus-sales-page .fundus-sales {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 48px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
     align-items: start;
 }
 
 body.fundus-sales-page .fundus-sales-general,
 body.fundus-sales-page .fundus-sales-product,
 body.fundus-sales-page .fundus-sales-images {
-    max-width: 500px;
+    min-width: 0;
+    max-width: none;
 }
 
 body.fundus-sales-page .fundus-sales-product {
-    margin-top: 40px;
+    margin-top: 0;
 }
 
 body.fundus-sales-page .fundus-sales-field {
@@ -286,6 +287,10 @@ body.fundus-landing-page .fundus-product-placeholder {
         gap: 32px;
     }
 
+    body.fundus-sales-page .fundus-sales-images {
+        grid-column: auto;
+    }
+
     body.fundus-sales-page .fundus-sales-general,
     body.fundus-sales-page .fundus-sales-product,
     body.fundus-sales-page .fundus-sales-images {
@@ -298,6 +303,16 @@ body.fundus-landing-page .fundus-product-placeholder {
     body.fundus-landing-page .fundus-product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 15px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1000px) {
+    body.fundus-sales-page .fundus-sales {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.fundus-sales-page .fundus-sales-images {
+        grid-column: 1 / -1;
     }
 }
 
