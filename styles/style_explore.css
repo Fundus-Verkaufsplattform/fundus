@@ -45,6 +45,35 @@ body.fundus-explore-page .fundus-search-input:focus {
     background-color: #fff;
 }
 
+body.fundus-explore-page .fundus-chat {
+    white-space: nowrap;
+}
+
+body.fundus-explore-page .fundus-account-link:first-child,
+body.fundus-explore-page .fundus-header-top a.fundus-chat-link {
+    background-color: #fe6100;
+    color: #fff;
+    padding: 13px 25px;
+    border-radius: 7px;
+}
+
+body.fundus-explore-page .fundus-header-top a.fundus-chat-link {
+    display: inline-block;
+    font-size: 17px;
+    text-decoration: none;
+}
+
+body.fundus-explore-page .fundus-account-link:first-child:hover,
+body.fundus-explore-page .fundus-header-top a.fundus-chat-link:hover {
+    background-color: #e95700;
+    color: #fff;
+}
+
+body.fundus-explore-page .fundus-header-top a.fundus-chat-link:focus-visible {
+    outline: 2px solid #fe6100;
+    outline-offset: 2px;
+}
+
 body.fundus-explore-page .fundus-account {
     display: flex;
     align-items: center;
@@ -56,17 +85,6 @@ body.fundus-explore-page .fundus-account-link {
     color: #252525;
     font-size: 17px;
     text-decoration: none;
-}
-
-body.fundus-explore-page .fundus-account-link:first-child {
-    padding: 13px 25px;
-    border-radius: 7px;
-    background-color: #fe6100;
-    color: #fff;
-}
-
-body.fundus-explore-page .fundus-account-link:first-child:hover {
-    background-color: #e95700;
 }
 
 body.fundus-explore-page .fundus-navigation {
@@ -141,7 +159,8 @@ body.fundus-explore-page .fundus-section-title {
         gap: 10px;
     }
 
-    body.fundus-explore-page .fundus-account-link:first-child {
+    body.fundus-explore-page .fundus-account-link:first-child,
+    body.fundus-explore-page .fundus-header-top a.fundus-chat-link {
         padding: 10px 15px;
     }
 

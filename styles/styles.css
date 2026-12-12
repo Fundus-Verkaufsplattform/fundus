@@ -70,6 +70,36 @@
     background-color: var(--fundus-background);
 }
 
+/* Header buttons. */
+.fundus-chat {
+    white-space: nowrap;
+}
+
+.fundus-account-link:first-child,
+.fundus-header-top a.fundus-chat-link {
+    background-color: var(--fundus-orange);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 7px;
+}
+
+.fundus-header-top a.fundus-chat-link {
+    display: inline-block;
+    font-size: 17px;
+    text-decoration: none;
+}
+
+.fundus-account-link:first-child:hover,
+.fundus-header-top a.fundus-chat-link:hover {
+    background-color: var(--fundus-orange-hover);
+    color: white;
+}
+
+.fundus-header-top a.fundus-chat-link:focus-visible {
+    outline: 2px solid var(--fundus-orange);
+    outline-offset: 2px;
+}
+
 /* Account. */
 .fundus-account {
     display: flex;
@@ -82,17 +112,6 @@
     text-decoration: none;
     color: var(--fundus-text);
     font-size: 17px;
-}
-
-.fundus-account-link:first-child {
-    background-color: var(--fundus-orange);
-    color: white;
-    padding: 13px 25px;
-    border-radius: 7px;
-}
-
-.fundus-account-link:first-child:hover {
-    background-color: var(--fundus-orange-hover);
 }
 
 /* Navigation. */
@@ -269,7 +288,8 @@
         gap: 10px;
     }
 
-    .fundus-account-link:first-child {
+    .fundus-account-link:first-child,
+    .fundus-header-top a.fundus-chat-link {
         padding: 10px 15px;
     }
 
