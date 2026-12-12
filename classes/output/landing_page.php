@@ -28,6 +28,7 @@ class landing_page implements renderable, templatable {
 
         $data = new stdClass();
         $data->wwwroot = $CFG->wwwroot;
+        $data->pageheading = get_string('pluginname', 'local_fundus');
         $data->logo = $output->image_url('fundus_logo', 'local_fundus')->out(false);
         $data->searchplaceholder = get_string('searchplaceholder', 'local_fundus');
         $data->chat = get_string('chat', 'local_fundus');
