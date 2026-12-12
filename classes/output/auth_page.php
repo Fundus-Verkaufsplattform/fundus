@@ -25,6 +25,10 @@ class auth_page {
             'title' => 'forgotpasswordtitle',
             'url' => '/local/fundus/pages/forgot_password.php',
         ],
+        'reset_password' => [
+            'title' => 'resetpasswordtitle',
+            'url' => '/local/fundus/pages/reset_password.php',
+        ],
     ];
 
     /**
