@@ -1,0 +1,45 @@
+
+<header class="fundus-header">
+    <div class="fundus-header-top">
+        <div class="fundus-logo">
+            <a href="{{wwwroot}}/local/fundus/index.php">
+                <img class="fundus-logo-image" src="{{logo}}" alt="{{logoalt}}">
+            </a>
+        </div>
+        <div class="fundus-search">
+            <input
+                class="fundus-search-input"
+                type="search"
+                placeholder="{{searchplaceholder}}"
+                aria-label="{{searchplaceholder}}">
+        </div>
+        <div class="fundus-account">
+            <a class="fundus-account-link" href="{{wwwroot}}/login/index.php">{{login}}</a>
+            <a class="fundus-account-link" href="{{wwwroot}}/login/signup.php">{{signup}}</a>
+        </div>
+    </div>
+    <nav class="fundus-navigation" aria-label="{{navigationlabel}}">
+        <ul class="fundus-navigation-list">
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/index.php">{{home}}</a></li>
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/explore.php">{{explore}}</a></li>
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/sell">{{sell}}</a></li>
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/myitems">{{myitems}}</a></li>
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/myprofile">{{myprofile}}</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="fundus-main">
+    <section class="fundus-categories">
+        <h2 class="fundus-section-title">{{popularcategories}}</h2>
+        <div class="fundus-category-list">
+            <!-- Category links will be added when category browsing is implemented. -->
+        </div>
+    </section>
+    <section class="fundus-products">
+        <h2 class="fundus-section-title">{{recentlistings}}</h2>
+        <div class="fundus-product-grid">
+            <!-- Listing cards will be added when listings are implemented. -->
+        </div>
+    </section>
+</main>

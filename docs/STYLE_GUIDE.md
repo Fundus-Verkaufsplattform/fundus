@@ -109,3 +109,52 @@ versioned editions.
 
 See Git's [contribution guidance](https://git-scm.com/docs/MyFirstContribution)
 for subject and body writing practices.
+
+## Branches and pull requests
+
+Follow a lightweight [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow)
+workflow with `main` as the single permanent, always-deployable branch.
+
+### When to use a branch
+
+- Only small, low-risk documentation (`docs`) and infrastructure (`build`/`ci`)
+  changes may be committed directly to `main`.
+- Develop everything else — all new features, UI changes, bug fixes, refactors,
+  tests, and any larger or risky infrastructure changes — on a dedicated branch
+  created from an up-to-date `main`.
+- Keep branches focused on one logical change and short-lived to avoid large
+  diffs and merge conflicts.
+
+### Branch naming
+
+- Format branch names as `<type>/<short-description>`, or
+  `<type>/<issue-id>-<short-description>` when linked to an issue (for example,
+  `feature/login-screen`, `fix/search-input-focus`, or
+  `feature/12-listing-cards`).
+- Use lowercase prefixes matching the project's work types: `feature/`, `fix/`,
+  `refactor/`, `test/`, and (when branched) `docs/`, `build/`, or `ci/`. Do not
+  use `chore/`.
+- Use lowercase English words separated by hyphens (`kebab-case`), ideally two
+  to four words. Avoid spaces, underscores, uppercase characters, and personal
+  names.
+
+### Pull requests, verification, and merging
+
+- Sync your branch with `main` regularly so conflicts are resolved on the
+  feature branch before merging. Never force-push to `main` or rewrite shared
+  branch history.
+- Open a pull request into `main` for every branch. Use a clear Conventional
+  Commits title, summarize what changed and why, link related issues, and
+  include screenshots for UI changes.
+- Verify every branch twice before merging into `main`:
+  1. Author verification: run all applicable local checks (such as `php -l`,
+     `git diff --check`, and functional tests in the local Docker/Moodle setup)
+     and confirm style and accessibility compliance.
+  2. Peer verification: obtain at least one independent team review and test
+     confirmation on the pull request, with all review comments resolved and
+     configured CI checks passing.
+- Use **Squash and merge** with a clean Conventional Commits message when a
+  branch contains incremental or work-in-progress commits; use a regular merge
+  only when all branch commits are already clean and atomic.
+- Delete both the remote and local feature branch promptly after merging to
+  keep the repository tidy.
