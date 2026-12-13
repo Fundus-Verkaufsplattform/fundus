@@ -1,0 +1,63 @@
+openapi: 3.0.3
+info:
+  title: Fundus API
+  version: 0.1.0
+  description: |
+    API of the Fundus platform (Moodle plugin local_fundus).
+    All calls use one central Moodle endpoint. The function is selected with
+    the wsfunction parameter. Moodle answers errors with HTTP 200 and an
+    error object in the JSON body.
+servers:
+  - url: http://localhost:8080
+paths:
+  /webservice/rest/server.php:
+    post:
+      summary: Call a Fundus web service function
+      operationId: callFunction
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [wstoken, wsfunction, moodlewsrestformat]
+              properties:
+                wstoken:
+                  type: string
+                  description: User-bound web service token.
+                wsfunction:
+                  type: string
+                  enum: [local_fundus_ping]
+                  description: Name of the called function.
+                moodlewsrestformat:
+                  type: string
+                  enum: [json]
+      responses:
+        '200':
+          description: Successful response or Moodle error object.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/PingResponse'
+                  - $ref: '#/components/schemas/MoodleError'
+components:
+  schemas:
+    PingResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: ok
+        time:
+          type: integer
+          description: Server time as Unix timestamp.
+    MoodleError:
+      type: object
+      properties:
+        exception:
+          type: string
+        errorcode:
+          type: string
+        message:
+          type: string
