@@ -1,0 +1,52 @@
+{{!
+    @template local_fundus/register
+
+    Registration UI prototype.
+}}
+<div class="fundus-auth">
+    {{> local_fundus/auth_header}}
+
+    <div class="login-container">
+        <div class="login-box">
+            {{> local_fundus/auth_tabs}}
+
+            <h1>{{#str}}registerheading, local_fundus{{/str}}</h1>
+
+            <form class="login-form" method="post" action="">
+                <label for="username">{{#str}}username, local_fundus{{/str}}</label>
+                <input id="username"
+                       name="username"
+                       type="text"
+                       placeholder="{{#str}}username, local_fundus{{/str}}"
+                       autocomplete="username"
+                       required>
+
+                <label for="email">{{#str}}email, local_fundus{{/str}}</label>
+                <input id="email"
+                       name="email"
+                       type="email"
+                       placeholder="{{#str}}emailplaceholder, local_fundus{{/str}}"
+                       autocomplete="email"
+                       required>
+
+                <label for="password">{{#str}}password, local_fundus{{/str}}</label>
+                <input id="password"
+                       name="password"
+                       type="password"
+                       placeholder="{{#str}}passwordplaceholder, local_fundus{{/str}}"
+                       autocomplete="new-password"
+                       required>
+
+                <label for="confirm-password">{{#str}}confirmpassword, local_fundus{{/str}}</label>
+                <input id="confirm-password"
+                       name="confirm-password"
+                       type="password"
+                       placeholder="{{#str}}confirmpassword, local_fundus{{/str}}"
+                       autocomplete="new-password"
+                       required>
+
+                <button type="submit">{{#str}}signup, local_fundus{{/str}}</button>
+            </form>
+        </div>
+    </div>
+</div>
