@@ -33,9 +33,10 @@ use core_external\external_value;
  * Health check function of the Fundus API.
  *
  * @package    local_fundus
+ * @copyright  2026 Fundus
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class ping extends external_api {
-
     /**
      * Describes the parameters of execute().
      *

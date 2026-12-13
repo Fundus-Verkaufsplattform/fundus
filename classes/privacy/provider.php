@@ -31,9 +31,10 @@ namespace local_fundus\privacy;
  * when listings or user-related tables are added.
  *
  * @package    local_fundus
+ * @copyright  2026 Fundus
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class provider implements \core_privacy\local\metadata\null_provider {
-
     /**
      * Returns the language string key that explains why no data is stored.
      *
