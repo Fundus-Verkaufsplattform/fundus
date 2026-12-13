@@ -1,5 +1,5 @@
 <?php
-require(__DIR__ . '/../../../../config.php');
+require(__DIR__ . '/../../../config.php');
 
 $authpage = new \local_fundus\output\auth_page();
 $context = $authpage->configure('login');

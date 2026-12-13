@@ -6,13 +6,13 @@
 <div class="fundus-auth">
     {{> local_fundus/auth_header}}
 
-    <main class="login-container">
+    <div class="login-container">
         <div class="login-box">
             {{> local_fundus/auth_tabs}}
 
             <h1>{{#str}}registerheading, local_fundus{{/str}}</h1>
 
-            <div class="login-form">
+            <form class="login-form" method="post" action="">
                 <label for="username">{{#str}}username, local_fundus{{/str}}</label>
                 <input id="username"
                        name="username"
@@ -45,8 +45,8 @@
                        autocomplete="new-password"
                        required>
 
-                <button type="button">{{#str}}register, local_fundus{{/str}}</button>
-            </div>
+                <button type="submit">{{#str}}signup, local_fundus{{/str}}</button>
+            </form>
         </div>
-    </main>
+    </div>
 </div>

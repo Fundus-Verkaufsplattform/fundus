@@ -6,13 +6,13 @@
 <div class="fundus-auth">
     {{> local_fundus/auth_header}}
 
-    <main class="login-container">
+    <div class="login-container">
         <div class="login-box">
             {{> local_fundus/auth_tabs}}
 
             <h1>{{#str}}loginwelcome, local_fundus{{/str}}</h1>
 
-            <div class="login-form">
+            <form class="login-form" method="post" action="">
                 <label for="email">{{#str}}email, local_fundus{{/str}}</label>
                 <input id="email"
                        name="email"
@@ -30,8 +30,8 @@
                        required>
 
                 <a href="{{forgot_password_url}}" class="forgot-password">{{#str}}forgotpassword, local_fundus{{/str}}</a>
-                <button type="button">{{#str}}login, local_fundus{{/str}}</button>
-            </div>
+                <button type="submit">{{#str}}login, local_fundus{{/str}}</button>
+            </form>
         </div>
-    </main>
+    </div>
 </div>
