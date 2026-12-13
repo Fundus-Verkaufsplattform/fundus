@@ -133,3 +133,114 @@ achso na dann mach erstmal das hier: Soll ich das alles wie beschrieben erst auf
 - `git diff --check`: passed (exit code 0).
 - Language-string parity & reference check (`lang/en` vs `lang/de`, all `{{#str}}` and `get_string()` keys): passed (33 keys in parity, all 30 used keys present, 0 stale references to `pix_url`, `/pages/`, `/css/`, `funduslogo`, `#b34700`, or `#993d00`).
 - Live browser rendering in Moodle: not run in this session.
+
+### 005
+
+**Timestamp (Europe/Vienna):** `2026-12-13T17:44:00+01:00`
+
+**Summary:** Add a GitHub Actions workflow to dispatch `plugin-updated` events to `Fundus-Verkaufsplattform/fundus-deploy` on `main` pushes.
+
+**Prompt (verbatim, with sensitive data redacted if needed):**
+
+```text
+ich möchte dass du die punkte 1-5 fixed / implementierst und danach sollst du mir sagen welche ci checks man am besten auf fundus einfügen könnte
+```
+
+**Files changed:**
+
+- `.github/workflows/trigger-deploy-build.yml`
+- `docs/agent-changelogs/phinterbauer.md`
+
+**Checks and results:**
+
+- `git diff --check`: passed.
+- PHP syntax checks: not run (workflow-only changes).
+- Live GitHub Actions dispatch: not run locally (requires `DEPLOY_DISPATCH_TOKEN` secret in GitHub).
+
+### 006
+
+**Timestamp (Europe/Vienna):** `2026-12-13T17:54:00+01:00`
+
+**Summary:** Add Stage 1 GitHub Actions CI workflow (`ci.yml`) with PHP 8.4 syntax checks, English/German language-string parity and reference checks, and Conventional Commits PR title validation.
+
+**Prompt (verbatim, with sensitive data redacted if needed):**
+
+```text
+dann jetzt die stufe 1 ci checks auf jeden fall mal einfügen und dann den derzeitigen stand prüfen ob das aktuell durchs moodle plugin ci laufen würde oder ob da was fehlschlagen würde
+```
+
+**Files changed:**
+
+- `.github/workflows/ci.yml`
+- `docs/agent-changelogs/phinterbauer.md`
+
+**Checks and results:**
+
+- `git diff --check`: passed.
+- Local PHP/YAML execution: not run (no local PHP CLI outside WSL/Docker in this session).
+
+### 007
+
+**Timestamp (Europe/Vienna):** `2026-12-13T18:04:00+01:00`
+
+**Summary:** Bring all PHP files and Mustache templates into compliance with Moodle coding style, PHPDoc, and Mustache lint rules without changing runtime behavior, and add the `moodle-plugin-ci` job (`phplint`, `validate`, `phpcs`, `phpdoc`, `savepoints`, `mustache`) to `.github/workflows/ci.yml`.
+
+**Prompt (verbatim, with sensitive data redacted if needed):**
+
+```text
+na dann behebe bitte all die derzeitigen lücken (außer die tests die brauchen wir noch nicht) und adde auch die moodle plugin ci so wies gehört zu den github actions. und stelle sicher dass am tatsächlichen code behaviour und so nichts geändert wird alles soll danach genau gleich wie davor funktionieren
+```
+
+**Files changed:**
+
+- `.github/workflows/ci.yml`
+- `classes/output/auth_page.php`
+- `classes/output/landing_page.php`
+- `classes/output/renderer.php`
+- `docs/agent-changelogs/phinterbauer.md`
+- `forgot_password.php`
+- `index.php`
+- `lang/de/local_fundus.php`
+- `lang/en/local_fundus.php`
+- `login.php`
+- `register.php`
+- `reset_password.php`
+- `templates/auth_header.mustache`
+- `templates/auth_tabs.mustache`
+- `templates/forgot_password.mustache`
+- `templates/landing_page.mustache`
+- `templates/login.mustache`
+- `templates/register.mustache`
+- `templates/reset_password.mustache`
+- `version.php`
+
+**Checks and results:**
+
+- `git diff --check`: passed (exit code 0).
+- Language-string parity and alphabetical sort check (`lang/en` vs `lang/de`): passed (33 keys in parity, 0 sort diffs).
+- Mustache `Example context (json)` validation (`ConvertFrom-Json` on all 7 templates): passed.
+- `php -l` and live `moodle-plugin-ci` run: not run locally (no PHP CLI or Docker daemon accessible in this session).
+
+### 008
+
+**Timestamp (Europe/Vienna):** `2026-12-13T18:07:00+01:00`
+
+**Summary:** Document the `moodlehq/moodle-plugin-ci` integration and link its repository in `README.md`, `AGENTS.md`, and `docs/STYLE_GUIDE.md`.
+
+**Prompt (verbatim, with sensitive data redacted if needed):**
+
+```text
+schreibe jetzt noch in die readmes dort wo sinnvoll dass wir jetzt mit dem moodle plugin ci arbeiten verlinke da auch das repo aus dem das kommt und stelle auch sicher dass das in den guides un conventions falls erforderlich auch erwähnt wird
+```
+
+**Files changed:**
+
+- `AGENTS.md`
+- `README.md`
+- `docs/STYLE_GUIDE.md`
+- `docs/agent-changelogs/phinterbauer.md`
+
+**Checks and results:**
+
+- `git diff --check`: passed (exit code 0).
+- PHP syntax checks: not run (documentation-only changes).

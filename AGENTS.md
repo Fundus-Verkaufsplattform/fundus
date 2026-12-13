@@ -51,6 +51,11 @@ repository workflow. For local setup, see the
 
 - From the documented Ubuntu WSL environment, run `php -l <changed-file>` for
   each changed PHP file.
+- GitHub Actions runs
+  [`moodlehq/moodle-plugin-ci`](https://github.com/moodlehq/moodle-plugin-ci)
+  (`phplint`, `validate`, `phpcs`, `phpdoc`, `savepoints`, `mustache`) together
+  with English/German language-string parity and PR-title checks. Keep new and
+  changed PHP and Mustache files compliant with these checks.
 - Use the documented integration setup for behavior changes. Do not invent
   tests or report checks that were not run.
 

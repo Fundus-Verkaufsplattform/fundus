@@ -1,0 +1,208 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: PHP and language checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          tools: none
+          coverage: none
+
+      - name: Check PHP syntax
+        run: |
+          set -euo pipefail
+          failed=0
+          while IFS= read -r -d '' file; do
+            if ! php -l "${file}"; then
+              failed=1
+            fi
+          done < <(find . -type f -name '*.php' -not -path './.git/*' -print0)
+          exit "${failed}"
+
+      - name: Check language string parity and references
+        run: |
+          php << 'EOF'
+          <?php
+          declare(strict_types=1);
+
+          define('MOODLE_INTERNAL', true);
+
+          $loadStrings = static function (string $path): array {
+              if (!is_file($path)) {
+                  fwrite(STDERR, "Missing language file: {$path}\n");
+                  exit(1);
+              }
+              $string = [];
+              require $path;
+              if (!is_array($string)) {
+                  fwrite(STDERR, "Language file did not define \$string array: {$path}\n");
+                  exit(1);
+              }
+              return $string;
+          };
+
+          $en = $loadStrings('lang/en/local_fundus.php');
+          $de = $loadStrings('lang/de/local_fundus.php');
+          $errors = [];
+
+          foreach (array_diff_key($en, $de) as $key => $_) {
+              $errors[] = "Missing German translation in lang/de/local_fundus.php: '{$key}'";
+          }
+          foreach (array_diff_key($de, $en) as $key => $_) {
+              $errors[] = "Missing English source string in lang/en/local_fundus.php: '{$key}'";
+          }
+          foreach ($en as $key => $value) {
+              if (!is_string($value) || trim($value) === '') {
+                  $errors[] = "Empty English string in lang/en/local_fundus.php: '{$key}'";
+              }
+          }
+          foreach ($de as $key => $value) {
+              if (!is_string($value) || trim($value) === '') {
+                  $errors[] = "Empty German string in lang/de/local_fundus.php: '{$key}'";
+              }
+          }
+
+          $iterator = new RecursiveIteratorIterator(
+              new RecursiveDirectoryIterator('.', FilesystemIterator::SKIP_DOTS)
+          );
+
+          foreach ($iterator as $fileInfo) {
+              if (!$fileInfo->isFile()) {
+                  continue;
+              }
+              $path = str_replace('\\', '/', $fileInfo->getPathname());
+              if (str_starts_with($path, './.git/')) {
+                  continue;
+              }
+
+              $ext = $fileInfo->getExtension();
+              if ($ext === 'php') {
+                  $content = file_get_contents($path);
+                  if (preg_match_all('/get_string\s*\(\s*[\'"]([^\'"]+)[\'"]\s*,\s*[\'"]local_fundus[\'"]/', $content, $matches)) {
+                      foreach ($matches[1] as $key) {
+                          if (!array_key_exists($key, $en)) {
+                              $errors[] = "Undefined language key '{$key}' referenced in {$path}";
+                          }
+                      }
+                  }
+              } elseif ($ext === 'mustache') {
+                  $content = file_get_contents($path);
+                  if (preg_match_all('/\{\{#str\}\}\s*([^,\s\}]+)\s*,\s*local_fundus(?:\s*,|\s*\{\{\/str\}\})/', $content, $matches)) {
+                      foreach ($matches[1] as $key) {
+                          if (!array_key_exists($key, $en)) {
+                              $errors[] = "Undefined language key '{$key}' referenced in {$path}";
+                          }
+                      }
+                  }
+              }
+          }
+
+          if ($errors !== []) {
+              foreach ($errors as $error) {
+                  fwrite(STDERR, "ERROR: {$error}\n");
+              }
+              exit(1);
+          }
+
+          echo 'OK: ' . count($en) . " language keys in parity and all referenced keys exist.\n";
+          EOF
+
+  pr-title:
+    name: PR title (Conventional Commits)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          set -euo pipefail
+          pattern='^(feat|fix|docs|test|refactor|build|ci)(\([a-z0-9._-]+\))?!?: [^[:space:]].*[^.[:space:]]$'
+          if [[ ! "${PR_TITLE}" =~ ${pattern} ]]; then
+            echo "Invalid PR title: '${PR_TITLE}'" >&2
+            echo "Expected Conventional Commits format per docs/STYLE_GUIDE.md:" >&2
+            echo "  <type>(<optional-scope>): <imperative summary without trailing period>" >&2
+            echo "Allowed types: feat, fix, docs, test, refactor, build, ci (no 'chore')." >&2
+            exit 1
+          fi
+          echo "OK: PR title matches Conventional Commits."
+
+  moodle-plugin-ci:
+    name: Moodle Plugin CI
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      MOODLE_BRANCH: MOODLE_503_STABLE
+      DB: pgsql
+    steps:
+      - name: Checkout plugin
+        uses: actions/checkout@v4
+        with:
+          path: plugin
+
+      - name: Set up PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: pgsql, intl, soap, gd, zip, mbstring, xml, curl, exif, opcache
+          ini-values: max_input_vars=5000
+          coverage: none
+
+      - name: Initialise moodle-plugin-ci
+        run: |
+          set -euo pipefail
+          composer create-project -n --no-dev --prefer-dist moodlehq/moodle-plugin-ci ci ^4
+          echo "$(cd ci/bin && pwd)" >> "${GITHUB_PATH}"
+          echo "$(cd ci/vendor/bin && pwd)" >> "${GITHUB_PATH}"
+
+      - name: Install Moodle environment
+        run: moodle-plugin-ci install --plugin ./plugin --db-host=127.0.0.1 --no-init
+
+      - name: PHP Lint
+        if: always()
+        run: moodle-plugin-ci phplint
+
+      - name: Validate plugin
+        if: always()
+        run: moodle-plugin-ci validate
+
+      - name: Moodle Code Checker (phpcs)
+        if: always()
+        run: moodle-plugin-ci phpcs
+
+      - name: Moodle PHPDoc Checker
+        if: always()
+        run: moodle-plugin-ci phpdoc
+
+      - name: Savepoints
+        if: always()
+        run: moodle-plugin-ci savepoints
+
+      - name: Mustache Lint
+        if: always()
+        run: moodle-plugin-ci mustache
