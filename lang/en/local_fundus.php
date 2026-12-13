@@ -15,3 +15,5 @@ $string['popularcategories'] = 'Popular categories';
 $string['recentlistings'] = 'Recent listings';
 $string['logoalt'] = 'Fundus logo';
 $string['navigationlabel'] = 'Fundus navigation';
+$string['fundus:viewlistings'] = 'View listings';
+$string['privacy:metadata'] = 'The Fundus plugin does not store personal data yet.';
