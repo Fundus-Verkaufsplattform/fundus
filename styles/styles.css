@@ -312,3 +312,143 @@
         gap: 10px;
     }
 }
+
+/* Authentication pages. */
+.fundus-auth,
+.fundus-auth * {
+    box-sizing: border-box;
+}
+
+.fundus-auth {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background-color: var(--fundus-surface);
+    color: var(--fundus-text);
+}
+
+.fundus-auth .navbar {
+    display: flex;
+    align-items: center;
+    height: 70px;
+    padding: 0 30px;
+    background-color: var(--fundus-background);
+    border-bottom: 2px solid var(--fundus-orange);
+}
+
+.fundus-auth .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--fundus-text);
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.fundus-auth .brand img {
+    height: 40px;
+    width: auto;
+}
+
+.fundus-auth .login-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.fundus-auth .login-box {
+    flex: 1 1 400px;
+    max-width: 400px;
+    padding: 35px;
+    background-color: var(--fundus-background);
+    border: 1px solid var(--fundus-border);
+    border-radius: var(--fundus-radius);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.fundus-auth .login-box h1 {
+    margin: 0 0 30px;
+    text-align: center;
+    font-size: 28px;
+}
+
+.fundus-auth .login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.fundus-auth .login-form label {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.fundus-auth .login-form input {
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid var(--fundus-border);
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.fundus-auth .login-form input:focus {
+    outline: 2px solid var(--fundus-orange);
+    border-color: var(--fundus-orange);
+}
+
+.fundus-auth .forgot-password {
+    color: var(--fundus-orange);
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.fundus-auth .forgot-password:hover {
+    color: var(--fundus-orange-hover);
+    text-decoration: underline;
+}
+
+.fundus-auth .login-form button {
+    padding: 14px;
+    background-color: var(--fundus-orange);
+    color: var(--fundus-background);
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.fundus-auth .login-form button:hover {
+    background-color: var(--fundus-orange-hover);
+}
+
+.fundus-auth .auth-tabs {
+    display: flex;
+    margin-bottom: 30px;
+}
+
+.fundus-auth .auth-tabs a {
+    flex: 1;
+    text-align: center;
+    padding: 12px 0;
+    text-decoration: none;
+    color: var(--fundus-text-light);
+    font-size: 16px;
+    font-weight: bold;
+    border-bottom: 3px solid var(--fundus-border);
+    transition: 0.2s;
+}
+
+.fundus-auth .auth-tabs a.active {
+    color: var(--fundus-orange);
+    border-bottom-color: var(--fundus-orange);
+}
+
+.fundus-auth .auth-tabs a:hover {
+    color: var(--fundus-orange);
+}
+
+.fundus-auth .back-to-login {
+    margin-top: 10px;
+}

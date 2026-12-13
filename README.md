@@ -38,3 +38,15 @@ git push -u origin feature/meine-aenderung
 ```
 
 Öffne anschließend auf GitHub einen Pull Request nach `main`.
+
+## Qualitätssicherung & CI
+
+Pull Requests und Pushes auf `main` werden automatisch über GitHub Actions
+(`.github/workflows/ci.yml`) geprüft. Neben PHP-8.4-Syntax, Sprachdatei-Parität
+(`lang/en` und `lang/de`) sowie Conventional-Commits-PR-Titeln setzen wir das
+offizielle [Moodle Plugin CI (`moodlehq/moodle-plugin-ci`)](https://github.com/moodlehq/moodle-plugin-ci)
+gegen Moodle 5.3 ein (`phplint`, `validate`, `phpcs`, `phpdoc`, `savepoints` und
+`mustache`).
+
+Die zugehörigen Code-, Commit- und Branch-Konventionen stehen im
+[Style Guide](docs/STYLE_GUIDE.md).

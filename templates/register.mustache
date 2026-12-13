@@ -1,0 +1,77 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_fundus/register
+
+    Registration UI prototype.
+
+    Example context (json):
+    {
+        "home_url": "http://localhost:8080/local/fundus/index.php",
+        "logo_url": "http://localhost:8080/theme/image.php/boost/local_fundus/1/fundus_logo",
+        "login_url": "http://localhost:8080/local/fundus/login.php",
+        "register_url": "http://localhost:8080/local/fundus/register.php",
+        "is_register_active": true
+    }
+}}
+<div class="fundus-auth">
+    {{> local_fundus/auth_header}}
+
+    <div class="login-container">
+        <div class="login-box">
+            {{> local_fundus/auth_tabs}}
+
+            <h1>{{#str}}registerheading, local_fundus{{/str}}</h1>
+
+            <form class="login-form" method="post">
+                <label for="username">{{#str}}username, local_fundus{{/str}}</label>
+                <input id="username"
+                       name="username"
+                       type="text"
+                       placeholder="{{#str}}username, local_fundus{{/str}}"
+                       autocomplete="username"
+                       required>
+
+                <label for="email">{{#str}}email, local_fundus{{/str}}</label>
+                <input id="email"
+                       name="email"
+                       type="email"
+                       placeholder="{{#str}}emailplaceholder, local_fundus{{/str}}"
+                       autocomplete="email"
+                       required>
+
+                <label for="password">{{#str}}password, local_fundus{{/str}}</label>
+                <input id="password"
+                       name="password"
+                       type="password"
+                       placeholder="{{#str}}passwordplaceholder, local_fundus{{/str}}"
+                       autocomplete="new-password"
+                       required>
+
+                <label for="confirm-password">{{#str}}confirmpassword, local_fundus{{/str}}</label>
+                <input id="confirm-password"
+                       name="confirm-password"
+                       type="password"
+                       placeholder="{{#str}}confirmpassword, local_fundus{{/str}}"
+                       autocomplete="new-password"
+                       required>
+
+                <button type="submit">{{#str}}signup, local_fundus{{/str}}</button>
+            </form>
+        </div>
+    </div>
+</div>
