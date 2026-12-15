@@ -52,13 +52,6 @@ class provider implements
      * @return collection
      */
     public static function get_metadata(collection $collection): collection {
-        $collection->add_database_table('local_fundus_profile', [
-            'userid' => 'privacy:metadata:local_fundus_profile:userid',
-            'nickname' => 'privacy:metadata:local_fundus_profile:nickname',
-            'timecreated' => 'privacy:metadata:local_fundus_profile:timecreated',
-            'timemodified' => 'privacy:metadata:local_fundus_profile:timemodified',
-        ], 'privacy:metadata:local_fundus_profile');
-
         $collection->add_database_table('local_fundus_consent', [
             'userid' => 'privacy:metadata:local_fundus_consent:userid',
             'purpose' => 'privacy:metadata:local_fundus_consent:purpose',
@@ -72,6 +65,14 @@ class provider implements
             'blockeduserid' => 'privacy:metadata:local_fundus_block:blockeduserid',
             'timecreated' => 'privacy:metadata:local_fundus_block:timecreated',
         ], 'privacy:metadata:local_fundus_block');
+
+        $collection->add_database_table('local_fundus_seller', [
+            'userid' => 'privacy:metadata:local_fundus_seller:userid',
+        ], 'privacy:metadata:local_fundus_seller');
+
+        $collection->add_database_table('local_fundus_buyer', [
+            'userid' => 'privacy:metadata:local_fundus_buyer:userid',
+        ], 'privacy:metadata:local_fundus_buyer');
 
         return $collection;
     }
@@ -103,7 +104,7 @@ class provider implements
     }
 
     /**
-     * Exports the user's profile, consents, and blocked users.
+     * Exports the user's consents and blocked users.
      *
      * @param approved_contextlist $contextlist
      */
@@ -118,15 +119,6 @@ class provider implements
 
             $root = get_string('pluginname', 'local_fundus');
             $writer = writer::with_context($context);
-
-            $profile = $DB->get_record('local_fundus_profile', ['userid' => $userid]);
-            if ($profile) {
-                $writer->export_data([$root, get_string('privacy:path:profile', 'local_fundus')], (object) [
-                    'nickname' => $profile->nickname,
-                    'timecreated' => transform::datetime($profile->timecreated),
-                    'timemodified' => transform::datetime($profile->timemodified),
-                ]);
-            }
 
             $consents = [];
             foreach ($DB->get_records('local_fundus_consent', ['userid' => $userid], 'timegiven, id') as $consent) {
@@ -144,16 +136,11 @@ class provider implements
                 );
             }
 
-            // Export the pseudonym only, because a user ID would reveal who is behind it.
-            $sql = "SELECT b.id, b.timecreated, p.nickname
-                      FROM {local_fundus_block} b
-                 LEFT JOIN {local_fundus_profile} p ON p.userid = b.blockeduserid
-                     WHERE b.userid = :userid
-                  ORDER BY b.timecreated, b.id";
             $blocks = [];
-            foreach ($DB->get_records_sql($sql, ['userid' => $userid]) as $block) {
+            foreach ($DB->get_records('local_fundus_block', ['userid' => $userid], 'timecreated, id') as $block) {
+                $blockeduser = \core_user::get_user($block->blockeduserid);
                 $blocks[] = (object) [
-                    'nickname' => $block->nickname,
+                    'blockeduser' => $blockeduser ? fullname($blockeduser) : null,
                     'timecreated' => transform::datetime($block->timecreated),
                 ];
             }
@@ -224,10 +211,11 @@ class provider implements
     private static function has_data(int $userid): bool {
         global $DB;
 
-        return $DB->record_exists('local_fundus_profile', ['userid' => $userid])
-            || $DB->record_exists('local_fundus_consent', ['userid' => $userid])
+        return $DB->record_exists('local_fundus_consent', ['userid' => $userid])
             || $DB->record_exists('local_fundus_block', ['userid' => $userid])
-            || $DB->record_exists('local_fundus_block', ['blockeduserid' => $userid]);
+            || $DB->record_exists('local_fundus_block', ['blockeduserid' => $userid])
+            || $DB->record_exists('local_fundus_seller', ['userid' => $userid])
+            || $DB->record_exists('local_fundus_buyer', ['userid' => $userid]);
     }
 
     /**
@@ -238,9 +226,10 @@ class provider implements
     private static function delete_user_data(int $userid): void {
         global $DB;
 
-        $DB->delete_records('local_fundus_profile', ['userid' => $userid]);
         $DB->delete_records('local_fundus_consent', ['userid' => $userid]);
         $DB->delete_records('local_fundus_block', ['userid' => $userid]);
         $DB->delete_records('local_fundus_block', ['blockeduserid' => $userid]);
+        $DB->delete_records('local_fundus_seller', ['userid' => $userid]);
+        $DB->delete_records('local_fundus_buyer', ['userid' => $userid]);
     }
 }

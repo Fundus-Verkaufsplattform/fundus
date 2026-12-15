@@ -32,21 +32,14 @@ use core_privacy\tests\provider_testcase;
 #[\PHPUnit\Framework\Attributes\CoversClass(provider::class)]
 final class provider_test extends provider_testcase {
     /**
-     * Creates a user with a profile and one consent.
+     * Creates a user with one consent.
      *
-     * @param string $nickname
      * @return \stdClass
      */
-    private function create_fundus_user(string $nickname): \stdClass {
+    private function create_fundus_user(): \stdClass {
         global $DB;
 
         $user = $this->getDataGenerator()->create_user();
-        $DB->insert_record('local_fundus_profile', (object) [
-            'userid' => $user->id,
-            'nickname' => $nickname,
-            'timecreated' => 100,
-            'timemodified' => 100,
-        ]);
         $DB->insert_record('local_fundus_consent', (object) [
             'userid' => $user->id,
             'purpose' => 'termsofuse',
@@ -73,7 +66,19 @@ final class provider_test extends provider_testcase {
     }
 
     /**
-     * Asserts that only the second user's profile and consent remain.
+     * Adds a seller or buyer entry for a user.
+     *
+     * @param string $table local_fundus_seller or local_fundus_buyer
+     * @param \stdClass $user
+     */
+    private function add_role(string $table, \stdClass $user): void {
+        global $DB;
+
+        $DB->insert_record($table, (object) ['userid' => $user->id]);
+    }
+
+    /**
+     * Asserts that only the second user's consent remains.
      *
      * @param \stdClass $deleted
      * @param \stdClass $kept
@@ -81,10 +86,8 @@ final class provider_test extends provider_testcase {
     private function assert_only_first_user_deleted(\stdClass $deleted, \stdClass $kept): void {
         global $DB;
 
-        foreach (['local_fundus_profile', 'local_fundus_consent'] as $table) {
-            $this->assertFalse($DB->record_exists($table, ['userid' => $deleted->id]));
-            $this->assertTrue($DB->record_exists($table, ['userid' => $kept->id]));
-        }
+        $this->assertFalse($DB->record_exists('local_fundus_consent', ['userid' => $deleted->id]));
+        $this->assertTrue($DB->record_exists('local_fundus_consent', ['userid' => $kept->id]));
         $this->assertEquals(0, $DB->count_records('local_fundus_block'));
     }
 
@@ -93,12 +96,18 @@ final class provider_test extends provider_testcase {
      */
     public function test_finds_users_with_data(): void {
         $this->resetAfterTest();
-        $anna = $this->create_fundus_user('anna');
+        $anna = $this->create_fundus_user();
         $blocked = $this->getDataGenerator()->create_user();
         $unrelated = $this->getDataGenerator()->create_user();
         $this->block_user($anna, $blocked);
 
-        foreach ([[$anna, true], [$blocked, true], [$unrelated, false]] as [$user, $hasdata]) {
+        $seller = $this->getDataGenerator()->create_user();
+        $buyer = $this->getDataGenerator()->create_user();
+        $this->add_role('local_fundus_seller', $seller);
+        $this->add_role('local_fundus_buyer', $buyer);
+
+        $cases = [[$anna, true], [$blocked, true], [$seller, true], [$buyer, true], [$unrelated, false]];
+        foreach ($cases as [$user, $hasdata]) {
             $context = \context_user::instance($user->id);
             $contextids = provider::get_contexts_for_userid($user->id)->get_contextids();
             $this->assertEquals($hasdata ? [$context->id] : [], $contextids);
@@ -110,12 +119,12 @@ final class provider_test extends provider_testcase {
     }
 
     /**
-     * The export contains the user's data but not the identity of blocked users.
+     * The export contains the user's consents and the full names of blocked users.
      */
     public function test_export_user_data(): void {
         $this->resetAfterTest();
-        $anna = $this->create_fundus_user('anna');
-        $ben = $this->create_fundus_user('ben');
+        $anna = $this->create_fundus_user();
+        $ben = $this->create_fundus_user();
         $this->block_user($anna, $ben);
 
         $context = \context_user::instance($anna->id);
@@ -123,8 +132,6 @@ final class provider_test extends provider_testcase {
 
         $writer = writer::with_context($context);
         $root = get_string('pluginname', 'local_fundus');
-        $profile = $writer->get_data([$root, get_string('privacy:path:profile', 'local_fundus')]);
-        $this->assertEquals('anna', $profile->nickname);
 
         $consents = $writer->get_data([$root, get_string('privacy:path:consents', 'local_fundus')])->consents;
         $this->assertCount(1, $consents);
@@ -133,8 +140,30 @@ final class provider_test extends provider_testcase {
 
         $blocks = $writer->get_data([$root, get_string('privacy:path:blocks', 'local_fundus')])->blocks;
         $this->assertCount(1, $blocks);
-        $this->assertEquals('ben', $blocks[0]->nickname);
-        $this->assertEqualsCanonicalizing(['nickname', 'timecreated'], array_keys((array) $blocks[0]));
+        $this->assertEquals(fullname($ben), $blocks[0]->blockeduser);
+        $this->assertEqualsCanonicalizing(['blockeduser', 'timecreated'], array_keys((array) $blocks[0]));
+    }
+
+    /**
+     * Deleting a user removes their seller and buyer entries and keeps those of other users.
+     */
+    public function test_delete_seller_and_buyer(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        $anna = $this->create_fundus_user();
+        $ben = $this->create_fundus_user();
+        foreach (['local_fundus_seller', 'local_fundus_buyer'] as $table) {
+            $this->add_role($table, $anna);
+            $this->add_role($table, $ben);
+        }
+
+        provider::delete_data_for_all_users_in_context(\context_user::instance($anna->id));
+
+        foreach (['local_fundus_seller', 'local_fundus_buyer'] as $table) {
+            $this->assertFalse($DB->record_exists($table, ['userid' => $anna->id]));
+            $this->assertTrue($DB->record_exists($table, ['userid' => $ben->id]));
+        }
     }
 
     /**
@@ -142,8 +171,8 @@ final class provider_test extends provider_testcase {
      */
     public function test_delete_data_for_user(): void {
         $this->resetAfterTest();
-        $anna = $this->create_fundus_user('anna');
-        $ben = $this->create_fundus_user('ben');
+        $anna = $this->create_fundus_user();
+        $ben = $this->create_fundus_user();
         $this->block_user($anna, $ben);
         $this->block_user($ben, $anna);
 
@@ -158,8 +187,8 @@ final class provider_test extends provider_testcase {
      */
     public function test_delete_data_for_users(): void {
         $this->resetAfterTest();
-        $anna = $this->create_fundus_user('anna');
-        $ben = $this->create_fundus_user('ben');
+        $anna = $this->create_fundus_user();
+        $ben = $this->create_fundus_user();
         $this->block_user($ben, $anna);
 
         $context = \context_user::instance($anna->id);
@@ -175,12 +204,12 @@ final class provider_test extends provider_testcase {
         global $DB;
 
         $this->resetAfterTest();
-        $anna = $this->create_fundus_user('anna');
-        $ben = $this->create_fundus_user('ben');
+        $anna = $this->create_fundus_user();
+        $ben = $this->create_fundus_user();
         $this->block_user($anna, $ben);
 
         provider::delete_data_for_all_users_in_context(\context_system::instance());
-        $this->assertEquals(2, $DB->count_records('local_fundus_profile'));
+        $this->assertEquals(2, $DB->count_records('local_fundus_consent'));
 
         provider::delete_data_for_all_users_in_context(\context_user::instance($anna->id));
         $this->assert_only_first_user_deleted($anna, $ben);
