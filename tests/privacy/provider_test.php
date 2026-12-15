@@ -66,6 +66,18 @@ final class provider_test extends provider_testcase {
     }
 
     /**
+     * Adds a seller or buyer entry for a user.
+     *
+     * @param string $table local_fundus_seller or local_fundus_buyer
+     * @param \stdClass $user
+     */
+    private function add_role(string $table, \stdClass $user): void {
+        global $DB;
+
+        $DB->insert_record($table, (object) ['userid' => $user->id]);
+    }
+
+    /**
      * Asserts that only the second user's consent remains.
      *
      * @param \stdClass $deleted
@@ -89,7 +101,13 @@ final class provider_test extends provider_testcase {
         $unrelated = $this->getDataGenerator()->create_user();
         $this->block_user($anna, $blocked);
 
-        foreach ([[$anna, true], [$blocked, true], [$unrelated, false]] as [$user, $hasdata]) {
+        $seller = $this->getDataGenerator()->create_user();
+        $buyer = $this->getDataGenerator()->create_user();
+        $this->add_role('local_fundus_seller', $seller);
+        $this->add_role('local_fundus_buyer', $buyer);
+
+        $cases = [[$anna, true], [$blocked, true], [$seller, true], [$buyer, true], [$unrelated, false]];
+        foreach ($cases as [$user, $hasdata]) {
             $context = \context_user::instance($user->id);
             $contextids = provider::get_contexts_for_userid($user->id)->get_contextids();
             $this->assertEquals($hasdata ? [$context->id] : [], $contextids);
@@ -124,6 +142,28 @@ final class provider_test extends provider_testcase {
         $this->assertCount(1, $blocks);
         $this->assertEquals(fullname($ben), $blocks[0]->blockeduser);
         $this->assertEqualsCanonicalizing(['blockeduser', 'timecreated'], array_keys((array) $blocks[0]));
+    }
+
+    /**
+     * Deleting a user removes their seller and buyer entries and keeps those of other users.
+     */
+    public function test_delete_seller_and_buyer(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        $anna = $this->create_fundus_user();
+        $ben = $this->create_fundus_user();
+        foreach (['local_fundus_seller', 'local_fundus_buyer'] as $table) {
+            $this->add_role($table, $anna);
+            $this->add_role($table, $ben);
+        }
+
+        provider::delete_data_for_all_users_in_context(\context_user::instance($anna->id));
+
+        foreach (['local_fundus_seller', 'local_fundus_buyer'] as $table) {
+            $this->assertFalse($DB->record_exists($table, ['userid' => $anna->id]));
+            $this->assertTrue($DB->record_exists($table, ['userid' => $ben->id]));
+        }
     }
 
     /**

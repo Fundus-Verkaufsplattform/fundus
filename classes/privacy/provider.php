@@ -66,6 +66,14 @@ class provider implements
             'timecreated' => 'privacy:metadata:local_fundus_block:timecreated',
         ], 'privacy:metadata:local_fundus_block');
 
+        $collection->add_database_table('local_fundus_seller', [
+            'userid' => 'privacy:metadata:local_fundus_seller:userid',
+        ], 'privacy:metadata:local_fundus_seller');
+
+        $collection->add_database_table('local_fundus_buyer', [
+            'userid' => 'privacy:metadata:local_fundus_buyer:userid',
+        ], 'privacy:metadata:local_fundus_buyer');
+
         return $collection;
     }
 
@@ -205,7 +213,9 @@ class provider implements
 
         return $DB->record_exists('local_fundus_consent', ['userid' => $userid])
             || $DB->record_exists('local_fundus_block', ['userid' => $userid])
-            || $DB->record_exists('local_fundus_block', ['blockeduserid' => $userid]);
+            || $DB->record_exists('local_fundus_block', ['blockeduserid' => $userid])
+            || $DB->record_exists('local_fundus_seller', ['userid' => $userid])
+            || $DB->record_exists('local_fundus_buyer', ['userid' => $userid]);
     }
 
     /**
@@ -219,5 +229,7 @@ class provider implements
         $DB->delete_records('local_fundus_consent', ['userid' => $userid]);
         $DB->delete_records('local_fundus_block', ['userid' => $userid]);
         $DB->delete_records('local_fundus_block', ['blockeduserid' => $userid]);
+        $DB->delete_records('local_fundus_seller', ['userid' => $userid]);
+        $DB->delete_records('local_fundus_buyer', ['userid' => $userid]);
     }
 }
