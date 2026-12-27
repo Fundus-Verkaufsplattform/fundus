@@ -91,6 +91,7 @@ class auth_page {
             'login_url' => (new moodle_url('/local/fundus/login.php'))->out(false),
             'register_url' => (new moodle_url('/local/fundus/register.php'))->out(false),
             'forgot_password_url' => (new moodle_url('/local/fundus/forgot_password.php'))->out(false),
+            'moodle_login_url' => (new moodle_url('/local/fundus/moodle_login.php'))->out(false),
             'logo_url' => $renderer->image_url('fundus_logo', 'local_fundus')->out(false),
         ];
         if (isset($config['activekey'])) {
