@@ -1,0 +1,32 @@
+name: Trigger app image build
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "*.md"
+      - ".github/**"
+
+permissions: {}
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch plugin-updated event to fundus-deploy
+        env:
+          GH_TOKEN: ${{ secrets.DEPLOY_DISPATCH_TOKEN }}
+          PLUGIN_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN}" ]; then
+            echo "Missing secret DEPLOY_DISPATCH_TOKEN; configure a fine-grained PAT with contents:write on Fundus-Verkaufsplattform/fundus-deploy." >&2
+            exit 1
+          fi
+          gh api \
+            --method POST \
+            -H "Accept: application/vnd.github+json" \
+            /repos/Fundus-Verkaufsplattform/fundus-deploy/dispatches \
+            -f event_type="plugin-updated" \
+            -f "client_payload[plugin_ref]=${PLUGIN_SHA}"

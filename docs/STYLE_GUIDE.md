@@ -75,6 +75,12 @@ versioned editions.
   the supported Moodle and PHP versions.
 - Use complete Moodle-style PHPDoc for classes, functions, and methods. Omit
   the closing `?>` tag in PHP-only files.
+- The `local_fundus` plugin is checked in CI with
+  [`moodlehq/moodle-plugin-ci`](https://github.com/moodlehq/moodle-plugin-ci)
+  (`phplint`, `validate`, `phpcs`, `phpdoc`, `savepoints`, and `mustache`).
+  Include Moodle GPLv3 file and class docblocks in PHP files, keep language
+  strings in `lang/` sorted alphabetically, and include Moodle template headers
+  with valid `Example context (json)` blocks in `templates/*.mustache`.
 
 ## JavaScript
 
@@ -152,7 +158,9 @@ workflow with `main` as the single permanent, always-deployable branch.
      and confirm style and accessibility compliance.
   2. Peer verification: obtain at least one independent team review and test
      confirmation on the pull request, with all review comments resolved and
-     configured CI checks passing.
+     configured CI checks (including
+     [`moodlehq/moodle-plugin-ci`](https://github.com/moodlehq/moodle-plugin-ci)
+     in `fundus`) passing.
 - Use **Squash and merge** with a clean Conventional Commits message when a
   branch contains incremental or work-in-progress commits; use a regular merge
   only when all branch commits are already clean and atomic.
