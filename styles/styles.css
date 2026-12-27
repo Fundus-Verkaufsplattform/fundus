@@ -5,6 +5,8 @@
 :root {
     --fundus-orange: #fe6100;
     --fundus-orange-hover: #e95700;
+    --fundus-auth-orange: #b34700;
+    --fundus-auth-orange-hover: #993d00;
     --fundus-orange-light: #fff0e6;
     --fundus-text: #252525;
     --fundus-text-light: #666;
@@ -397,20 +399,20 @@
 }
 
 .fundus-auth .forgot-password {
-    color: var(--fundus-orange);
+    color: var(--fundus-auth-orange);
     text-decoration: none;
     font-size: 14px;
     margin-bottom: 25px;
 }
 
 .fundus-auth .forgot-password:hover {
-    color: var(--fundus-orange-hover);
+    color: var(--fundus-auth-orange-hover);
     text-decoration: underline;
 }
 
 .fundus-auth .login-form button {
     padding: 14px;
-    background-color: var(--fundus-orange);
+    background-color: var(--fundus-auth-orange);
     color: var(--fundus-background);
     border: none;
     border-radius: 6px;
@@ -420,7 +422,7 @@
 }
 
 .fundus-auth .login-form button:hover {
-    background-color: var(--fundus-orange-hover);
+    background-color: var(--fundus-auth-orange-hover);
 }
 
 .fundus-auth .moodle-login-button {
@@ -468,12 +470,12 @@
 }
 
 .fundus-auth .auth-tabs a.active {
-    color: var(--fundus-orange);
-    border-bottom-color: var(--fundus-orange);
+    color: var(--fundus-auth-orange);
+    border-bottom-color: var(--fundus-auth-orange);
 }
 
 .fundus-auth .auth-tabs a:hover {
-    color: var(--fundus-orange);
+    color: var(--fundus-auth-orange-hover);
 }
 
 .fundus-auth .back-to-login {
