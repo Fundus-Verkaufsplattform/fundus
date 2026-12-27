@@ -26,6 +26,7 @@
         "login_url": "http://localhost:8080/local/fundus/login.php",
         "register_url": "http://localhost:8080/local/fundus/register.php",
         "forgot_password_url": "http://localhost:8080/local/fundus/forgot_password.php",
+        "moodle_login_url": "http://localhost:8080/local/fundus/moodle_login.php",
         "is_login_active": true
     }
 }}
@@ -57,6 +58,9 @@
 
                 <a href="{{forgot_password_url}}" class="forgot-password">{{#str}}forgotpassword, local_fundus{{/str}}</a>
                 <button type="submit">{{#str}}login, local_fundus{{/str}}</button>
+                <a href="{{moodle_login_url}}" class="moodle-login-button">
+                    {{#str}}loginwithmoodle, local_fundus{{/str}}
+                </a>
             </form>
         </div>
     </div>
