@@ -39,6 +39,7 @@ $string['home'] = 'Startseite';
 $string['login'] = 'Anmelden';
 $string['loginpagetitle'] = 'Anmelden';
 $string['loginwelcome'] = 'Willkommen zurück';
+$string['loginwithmoodle'] = 'Mit Moodle anmelden';
 $string['logoalt'] = 'Fundus-Logo';
 $string['myitems'] = 'Meine Angebote';
 $string['myprofile'] = 'Mein Profil';
