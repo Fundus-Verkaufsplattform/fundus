@@ -25,6 +25,7 @@
         "logo_url": "http://localhost:8080/theme/image.php/boost/local_fundus/1/fundus_logo",
         "login_url": "http://localhost:8080/local/fundus/login.php",
         "register_url": "http://localhost:8080/local/fundus/register.php",
+        "moodle_login_url": "http://localhost:8080/local/fundus/moodle_login.php",
         "is_register_active": true
     }
 }}
@@ -71,6 +72,9 @@
                        required>
 
                 <button type="submit">{{#str}}signup, local_fundus{{/str}}</button>
+                <a href="{{moodle_login_url}}" class="moodle-login-button">
+                    {{#str}}loginwithmoodle, local_fundus{{/str}}
+                </a>
             </form>
         </div>
     </div>
