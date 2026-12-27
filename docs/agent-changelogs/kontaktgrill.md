@@ -179,3 +179,41 @@ Führe git diff --check aus und dokumentiere sämtliche Änderungen entsprechend
 
 - `git diff --check`: passed.
 - Moodle browser verification: passed; Explore renders five category and five listing placeholders with no content headings.
+
+### 006
+
+**Timestamp (Europe/Vienna):** `2026-12-27T13:42:37+01:00`
+
+**Summary:** Fix Moodle Plugin CI failures by adding required Moodle headers and valid Mustache example contexts.
+
+**Prompt (verbatim, with sensitive data redacted if needed):**
+
+```text
+Analyze and determine if action or explanation is needed
+
+Fix the failing GitHub Actions job "Moodle Plugin CI"
+Analyze the Actions logs, identify the root cause of the failure, and implement a fix.
+Check run ID: 161128239799
+Job URL: https://github.com/Fundus-Verkaufsplattform/fundus/actions/runs/52109276809/job/161128239799
+```
+
+**Files changed:**
+
+- `classes/output/explore_page.php`
+- `classes/output/sales_page.php`
+- `explore.php`
+- `lang/de/local_fundus.php`
+- `lang/en/local_fundus.php`
+- `sell.php`
+- `templates/explore_page.mustache`
+- `templates/sales_page.mustache`
+- `docs/agent-changelogs/kontaktgrill.md`
+
+**Checks and results:**
+
+- `php -l` on all six modified PHP files: passed.
+- English/German language-key parity and non-empty strings (66 keys): passed.
+- Alphabetical ordering of English and German language keys: passed.
+- Mustache example-context JSON and non-empty interpolations: passed for both templates.
+- `git diff --check`: passed.
+- Moodle Plugin CI was not available locally; PHPCS and Mustache failure causes were confirmed from the specified Actions logs.
