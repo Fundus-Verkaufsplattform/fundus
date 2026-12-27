@@ -7,7 +7,7 @@ $PAGE->set_context(context_system::instance());
 $PAGE->set_title($title);
 $PAGE->set_heading('');
 $PAGE->add_body_class('fundus-sales-page');
-$PAGE->requires->css(new moodle_url('/local/fundus/styles/style_explore.css'));
+$PAGE->requires->css(new moodle_url('/local/fundus/styles/styles.css'));
 
 $renderer = $PAGE->get_renderer('local_fundus');
 
