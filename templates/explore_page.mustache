@@ -1,0 +1,93 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_fundus/explore_page
+
+    Explore page for the Fundus plugin.
+
+    Example context (json):
+    {
+        "wwwroot": "http://localhost:8080",
+        "pageheading": "Explore",
+        "logo": "http://localhost:8080/theme/image.php/boost/local_fundus/1/fundus_logo",
+        "logoalt": "Fundus logo",
+        "searchplaceholder": "Search for learning materials",
+        "chat": "Chats",
+        "login": "Log in",
+        "signup": "Sign up",
+        "home": "Home",
+        "explore": "Explore",
+        "sell": "Sell",
+        "myitems": "My listings",
+        "myprofile": "My profile",
+        "navigationlabel": "Fundus navigation"
+    }
+}}
+<header class="fundus-header">
+    <div class="fundus-header-top">
+        <div class="fundus-logo">
+            <a href="{{wwwroot}}/local/fundus/index.php">
+                <img class="fundus-logo-image" src="{{logo}}" alt="{{logoalt}}">
+            </a>
+        </div>
+        <div class="fundus-search">
+            <input
+                class="fundus-search-input"
+                type="search"
+                placeholder="{{searchplaceholder}}"
+                aria-label="{{searchplaceholder}}">
+        </div>
+        <div class="fundus-chat">
+            <a class="fundus-chat-link" href="{{wwwroot}}/message/index.php">{{chat}}</a>
+        </div>
+        <div class="fundus-account">
+            <a class="fundus-account-link" href="{{wwwroot}}/login/index.php">{{login}}</a>
+            <a class="fundus-account-link" href="{{wwwroot}}/login/signup.php">{{signup}}</a>
+        </div>
+    </div>
+    <nav class="fundus-navigation" aria-label="{{navigationlabel}}">
+        <ul class="fundus-navigation-list">
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/index.php">{{home}}</a></li>
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/explore.php">{{explore}}</a></li>
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/sell.php">{{sell}}</a></li>
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/myitems">{{myitems}}</a></li>
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/myprofile">{{myprofile}}</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="fundus-main">
+    <h1 class="fundus-visually-hidden">{{pageheading}}</h1>
+    <div class="fundus-categories">
+        <div class="fundus-category-list">
+            <div class="fundus-category-placeholder" aria-hidden="true"></div>
+            <div class="fundus-category-placeholder" aria-hidden="true"></div>
+            <div class="fundus-category-placeholder" aria-hidden="true"></div>
+            <div class="fundus-category-placeholder" aria-hidden="true"></div>
+            <div class="fundus-category-placeholder" aria-hidden="true"></div>
+        </div>
+    </div>
+    <div class="fundus-products">
+        <div class="fundus-product-grid">
+            <div class="fundus-product-placeholder" aria-hidden="true"></div>
+            <div class="fundus-product-placeholder" aria-hidden="true"></div>
+            <div class="fundus-product-placeholder" aria-hidden="true"></div>
+            <div class="fundus-product-placeholder" aria-hidden="true"></div>
+            <div class="fundus-product-placeholder" aria-hidden="true"></div>
+        </div>
+    </div>
+</div>

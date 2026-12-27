@@ -43,13 +43,16 @@ class landing_page implements renderable, templatable {
      * @param renderer_base $output Renderer used to generate output data.
      * @return stdClass
      */
+    #[\Override]
     public function export_for_template(renderer_base $output): stdClass {
         global $CFG;
 
         $data = new stdClass();
         $data->wwwroot = $CFG->wwwroot;
+        $data->pageheading = get_string('pluginname', 'local_fundus');
         $data->logo = $output->image_url('fundus_logo', 'local_fundus')->out(false);
         $data->searchplaceholder = get_string('searchplaceholder', 'local_fundus');
+        $data->chat = get_string('chat', 'local_fundus');
         $data->login = get_string('login', 'local_fundus');
         $data->signup = get_string('signup', 'local_fundus');
         $data->home = get_string('home', 'local_fundus');

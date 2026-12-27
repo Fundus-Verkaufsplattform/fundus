@@ -1,0 +1,155 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_fundus/sales_page
+
+    Sales page for the Fundus plugin.
+
+    Example context (json):
+    {
+        "wwwroot": "http://localhost:8080",
+        "pageheading": "Sell",
+        "logo": "http://localhost:8080/theme/image.php/boost/local_fundus/1/fundus_logo",
+        "logoalt": "Fundus logo",
+        "searchplaceholder": "Search for learning materials",
+        "chat": "Chats",
+        "login": "Log in",
+        "signup": "Sign up",
+        "home": "Home",
+        "explore": "Explore",
+        "sell": "Sell",
+        "myitems": "My listings",
+        "myprofile": "My profile",
+        "navigationlabel": "Fundus navigation",
+        "salesgeneraltitle": "General information",
+        "saleslistingtitle": "Title",
+        "saleslistingtitleplaceholder": "Name or title",
+        "salesdescription": "Description",
+        "salesdescriptionplaceholder": "Enter a description",
+        "salesproducttitle": "Product details",
+        "salescategory": "Category",
+        "salescategoryplaceholder": "Choose a category",
+        "salescondition": "Condition",
+        "salesconditionplaceholder": "Choose a condition",
+        "salesbrand": "Brand",
+        "salesbrandplaceholder": "Enter a brand",
+        "salesprice": "Price",
+        "salesimagestitle": "Product images",
+        "salesimageuploadlabel": "Upload images"
+    }
+}}
+<header class="fundus-header">
+    <div class="fundus-header-top">
+        <div class="fundus-logo">
+            <a href="{{wwwroot}}/local/fundus/index.php">
+                <img class="fundus-logo-image" src="{{logo}}" alt="{{logoalt}}">
+            </a>
+        </div>
+        <div class="fundus-search">
+            <input
+                class="fundus-search-input"
+                type="search"
+                placeholder="{{searchplaceholder}}"
+                aria-label="{{searchplaceholder}}">
+        </div>
+        <div class="fundus-chat">
+            <a class="fundus-chat-link" href="{{wwwroot}}/message/index.php">{{chat}}</a>
+        </div>
+        <div class="fundus-account">
+            <a class="fundus-account-link" href="{{wwwroot}}/login/index.php">{{login}}</a>
+            <a class="fundus-account-link" href="{{wwwroot}}/login/signup.php">{{signup}}</a>
+        </div>
+    </div>
+    <nav class="fundus-navigation" aria-label="{{navigationlabel}}">
+        <ul class="fundus-navigation-list">
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/index.php">{{home}}</a></li>
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/explore.php">{{explore}}</a></li>
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/sell.php">{{sell}}</a></li>
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/myitems">{{myitems}}</a></li>
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/myprofile">{{myprofile}}</a></li>
+        </ul>
+    </nav>
+</header>
+<div class="fundus-main">
+    <h1 class="fundus-section-title">{{pageheading}}</h1>
+    <div class="fundus-sales">
+        <section class="fundus-sales-general" aria-labelledby="fundus-sales-general-heading">
+            <h2 class="fundus-section-title" id="fundus-sales-general-heading">{{salesgeneraltitle}}</h2>
+            <div class="fundus-sales-field">
+                <label for="fundus-sales-title">{{saleslistingtitle}}</label>
+                <input
+                    id="fundus-sales-title"
+                    name="title"
+                    type="text"
+                    placeholder="{{saleslistingtitleplaceholder}}">
+            </div>
+            <div class="fundus-sales-field">
+                <label for="fundus-sales-description">{{salesdescription}}</label>
+                <textarea
+                    id="fundus-sales-description"
+                    name="description"
+                    rows="5"
+                    placeholder="{{salesdescriptionplaceholder}}"></textarea>
+            </div>
+        </section>
+        <section class="fundus-sales-product" aria-labelledby="fundus-sales-product-heading">
+            <h2 class="fundus-section-title" id="fundus-sales-product-heading">{{salesproducttitle}}</h2>
+            <div class="fundus-sales-field">
+                <label for="fundus-sales-category">{{salescategory}}</label>
+                <select id="fundus-sales-category" name="category">
+                    <option value="" selected disabled>{{salescategoryplaceholder}}</option>
+                </select>
+            </div>
+            <div class="fundus-sales-field">
+                <label for="fundus-sales-condition">{{salescondition}}</label>
+                <select id="fundus-sales-condition" name="condition">
+                    <option value="" selected disabled>{{salesconditionplaceholder}}</option>
+                </select>
+            </div>
+            <div class="fundus-sales-field">
+                <label for="fundus-sales-brand">{{salesbrand}}</label>
+                <input
+                    id="fundus-sales-brand"
+                    name="brand"
+                    type="text"
+                    placeholder="{{salesbrandplaceholder}}">
+            </div>
+            <div class="fundus-sales-field">
+                <label for="fundus-sales-price">{{salesprice}}</label>
+                <input
+                    id="fundus-sales-price"
+                    name="price"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    inputmode="decimal">
+            </div>
+        </section>
+        <section class="fundus-sales-images" aria-labelledby="fundus-sales-images-heading">
+            <h2 class="fundus-section-title" id="fundus-sales-images-heading">{{salesimagestitle}}</h2>
+            <label class="fundus-sales-upload" for="fundus-sales-images">
+                <span>{{salesimageuploadlabel}}</span>
+                <input
+                    id="fundus-sales-images"
+                    name="images"
+                    type="file"
+                    accept="image/*"
+                    multiple>
+            </label>
+        </section>
+    </div>
+</div>

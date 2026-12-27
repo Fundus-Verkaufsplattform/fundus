@@ -29,7 +29,8 @@ $title = get_string('pluginname', 'local_fundus');
 $PAGE->set_url(new moodle_url('/local/fundus/index.php'));
 $PAGE->set_context(context_system::instance());
 $PAGE->set_title($title);
-$PAGE->set_heading($title);
+$PAGE->set_heading('');
+$PAGE->add_body_class('fundus-landing-page');
 
 $PAGE->requires->css(new moodle_url('/local/fundus/styles/styles.css'));
 $renderer = $PAGE->get_renderer('local_fundus');

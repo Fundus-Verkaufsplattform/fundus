@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * English language strings for local_fundus.
+ * Language strings for the local_fundus plugin.
  *
  * @package    local_fundus
  * @copyright  2026 Fundus
@@ -26,6 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['authnavigation'] = 'Authentication navigation';
 $string['backtologin'] = 'Back to login';
+$string['chat'] = 'Chats';
 $string['confirmnewpassword'] = 'Confirm new password';
 $string['confirmpassword'] = 'Confirm password';
 $string['email'] = 'Email';
@@ -69,6 +70,21 @@ $string['registerheading'] = 'Create an account';
 $string['registerpagetitle'] = 'Sign up';
 $string['resetpasswordlink'] = 'Request reset link';
 $string['resetpasswordtitle'] = 'Set a new password';
+$string['salesbrand'] = 'Brand';
+$string['salesbrandplaceholder'] = 'Enter a brand';
+$string['salescategory'] = 'Category';
+$string['salescategoryplaceholder'] = 'Choose a category';
+$string['salescondition'] = 'Condition';
+$string['salesconditionplaceholder'] = 'Choose a condition';
+$string['salesdescription'] = 'Description';
+$string['salesdescriptionplaceholder'] = 'Enter a description';
+$string['salesgeneraltitle'] = 'General information';
+$string['salesimagestitle'] = 'Product images';
+$string['salesimageuploadlabel'] = 'Upload images';
+$string['saleslistingtitle'] = 'Title';
+$string['saleslistingtitleplaceholder'] = 'Name or title';
+$string['salesprice'] = 'Price';
+$string['salesproducttitle'] = 'Product details';
 $string['savepassword'] = 'Save password';
 $string['searchplaceholder'] = 'Search for learning materials';
 $string['sell'] = 'Sell';

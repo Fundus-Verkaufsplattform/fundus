@@ -51,6 +51,9 @@
                 placeholder="{{searchplaceholder}}"
                 aria-label="{{searchplaceholder}}">
         </div>
+        <div class="fundus-chat">
+            <a class="fundus-chat-link" href="{{wwwroot}}/message/index.php">{{chat}}</a>
+        </div>
         <div class="fundus-account">
             <a class="fundus-account-link" href="{{wwwroot}}/login/index.php">{{login}}</a>
             <a class="fundus-account-link" href="{{wwwroot}}/login/signup.php">{{signup}}</a>
@@ -60,24 +63,33 @@
         <ul class="fundus-navigation-list">
             <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/index.php">{{home}}</a></li>
             <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/explore.php">{{explore}}</a></li>
-            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/sell">{{sell}}</a></li>
+            <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/sell.php">{{sell}}</a></li>
             <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/myitems">{{myitems}}</a></li>
             <li><a class="fundus-navigation-link" href="{{wwwroot}}/local/fundus/myprofile">{{myprofile}}</a></li>
         </ul>
     </nav>
 </header>
 
-<main class="fundus-main">
+<div class="fundus-main">
+    <h1 class="fundus-visually-hidden">{{pageheading}}</h1>
     <section class="fundus-categories">
         <h2 class="fundus-section-title">{{popularcategories}}</h2>
         <div class="fundus-category-list">
-            <!-- Category links will be added when category browsing is implemented. -->
+            <div class="fundus-category-placeholder" aria-hidden="true"></div>
+            <div class="fundus-category-placeholder" aria-hidden="true"></div>
+            <div class="fundus-category-placeholder" aria-hidden="true"></div>
+            <div class="fundus-category-placeholder" aria-hidden="true"></div>
+            <div class="fundus-category-placeholder" aria-hidden="true"></div>
         </div>
     </section>
     <section class="fundus-products">
         <h2 class="fundus-section-title">{{recentlistings}}</h2>
         <div class="fundus-product-grid">
-            <!-- Listing cards will be added when listings are implemented. -->
+            <div class="fundus-product-placeholder" aria-hidden="true"></div>
+            <div class="fundus-product-placeholder" aria-hidden="true"></div>
+            <div class="fundus-product-placeholder" aria-hidden="true"></div>
+            <div class="fundus-product-placeholder" aria-hidden="true"></div>
+            <div class="fundus-product-placeholder" aria-hidden="true"></div>
         </div>
     </section>
-</main>
+</div>
